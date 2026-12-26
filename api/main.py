@@ -3,16 +3,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from io import BytesIO
 from PIL import Image,UnidentifiedImageError,ImageStat,ImageFilter
-from rembg import remove , new_session
 import uuid
 import re
 import time
+import threading
 import colorsys
 from pydantic import BaseModel
 from typing import Optional
 from stylist import suggest_looks
 from llm_stylist import ai_suggest_looks, ai_chat_looks
-session = new_session("silueta")
 
 import os 
 from dotenv import load_dotenv
@@ -186,6 +185,29 @@ def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(bearer_
     return user
 
 
+# ---------- demo mode ----------
+# UPLOADS_ENABLED=false turns off new uploads (used on the free public demo,
+# because removing a background needs more memory than a free host has).
+UPLOADS_ENABLED = os.getenv("UPLOADS_ENABLED", "true").strip().lower() == "true"
+
+# DEMO_USER_ID is the id of the shared demo account (leave it empty on your own computer).
+# That account can look around, shuffle, use the stylist and save looks,
+# but it cannot change or delete pieces, or delete the account.
+DEMO_USER_ID = os.getenv("DEMO_USER_ID", "").strip()
+
+
+def is_demo(user):
+    return DEMO_USER_ID != "" and str(user.id) == DEMO_USER_ID
+
+
+def block_demo(user):
+    if is_demo(user):
+        raise HTTPException(
+            status_code=403,
+            detail="this is the shared demo account, so this action is turned off",
+        )
+
+
 def get_owned_item(item_id, user_id, category):
     result = (
         supabase.table("closet")
@@ -272,10 +294,30 @@ def check_quality(photo):
     return None
 
 
+# rembg (the background remover) is heavy: it needs a lot of memory.
+# so it is loaded only when the first upload arrives, not when the server starts.
+# on a demo with uploads turned off, it is never loaded at all.
+_rembg_session = None
+_rembg_lock = threading.Lock()
+
+
+def remove_background(photo):
+    global _rembg_session
+    from rembg import remove, new_session
+    with _rembg_lock:
+        if _rembg_session is None:
+            _rembg_session = new_session("silueta")
+    return remove(photo, session=_rembg_session)
+
+
 # a plain "def" (not "async def"): removing a background is slow,
 # so FastAPI runs it in a side thread and other users are not blocked
 @app.post("/cutout")
 def cutout(file: UploadFile = File(...), name: str = Form(...), category: str = Form(...), color: str = Form(""), color_hex: str = Form(""), user=Depends(get_current_user)):
+    if not UPLOADS_ENABLED:
+        raise HTTPException(status_code=503, detail="uploads are turned off in this demo, so new pieces cannot be added here")
+    block_demo(user)
+
     if file.content_type not in ALLOWED_TYPES:
         raise HTTPException(status_code=400, detail="please upload a jpg,png or webp photo")
 
@@ -309,7 +351,7 @@ def cutout(file: UploadFile = File(...), name: str = Form(...), category: str = 
         raise HTTPException(status_code=429, detail="too many uploads, please wait a little and try again")
 
     try:
-        result = remove(photo, session=session)
+        result = remove_background(photo)
         buffer = BytesIO()
         result.save(buffer, format="PNG")
     except Exception:
@@ -341,6 +383,9 @@ def cutout(file: UploadFile = File(...), name: str = Form(...), category: str = 
 @app.post("/outfits")
 async def save_outfit(outfit: OutfitIn, user=Depends(get_current_user)):
     name, occasion = clean_name_and_occasion(outfit.name, outfit.occasion)
+    if is_demo(user):
+        # visitors of the shared demo cannot leave free text that the next visitor would read
+        name = None
 
     get_owned_item(outfit.top_id, user.id, "top")
     get_owned_item(outfit.bottom_id, user.id, "bottom")
@@ -427,6 +472,7 @@ async def delete_outfit(outfit_id:int,user=Depends(get_current_user)):
 
 @app.delete("/closet/{item_id}")
 async def delete_item(item_id:int,user=Depends(get_current_user)):
+    block_demo(user)
     result=(
         supabase.table("closet").delete().eq("id",item_id).eq("user_id",user.id).execute()
     )
@@ -444,6 +490,7 @@ async def delete_item(item_id:int,user=Depends(get_current_user)):
 
 @app.patch("/closet/{item_id}")
 async def update_item(item_id: int, update: ItemUpdate, user=Depends(get_current_user)):
+    block_demo(user)
     name = update.name.strip()
     if name == "" or len(name) > 50:
         raise HTTPException(status_code=400, detail="name must be between 1 and 50 characters")
@@ -465,6 +512,7 @@ async def update_item(item_id: int, update: ItemUpdate, user=Depends(get_current
 
 @app.patch("/outfits/{outfit_id}")
 async def update_outfit(outfit_id: int, update: OutfitUpdate, user=Depends(get_current_user)):
+    block_demo(user)
     name, occasion = clean_name_and_occasion(update.name, update.occasion)
 
     result = (
@@ -651,6 +699,7 @@ def chat(body: ChatIn, user=Depends(get_current_user)):
 
 @app.delete("/account")
 async def delete_account(user=Depends(get_current_user)):
+    block_demo(user)
     items = (
         supabase.table("closet")
         .select("image_path")
