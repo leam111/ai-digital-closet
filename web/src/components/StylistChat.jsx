@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from "react"
 import { Link } from "react-router-dom"
-import "./styles/components/StylistChat.css"
-import { API_URL } from "./lib/api"
-import { authFetch } from "./lib/api"
+import "../styles/components/StylistChat.css"
+import { API_URL } from "../lib/api"
+import { authFetch } from "../lib/api"
 
 // examples the user can click, so the chat is never empty
 const IDEAS = [

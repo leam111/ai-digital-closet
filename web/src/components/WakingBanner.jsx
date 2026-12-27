@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
-import { SLOW_EVENT } from "./lib/api"
-import "./styles/components/WakingBanner.css"
+import { SLOW_EVENT } from "../lib/api"
+import "../styles/components/WakingBanner.css"
 
 // a small message at the top when the server is slow to answer (it is probably waking up)
 const WakingBanner = () => {

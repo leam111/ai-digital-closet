@@ -9,10 +9,10 @@ import Shuffle from "./Shuffle"
 import Looks from "./Looks"
 import Settings from "./Settings"
 import Overview from "./Overview"
-import AtelierNav from "./AtelierNav"
+import AtelierNav from "./components/AtelierNav"
 import Landing from "./Landing"
-import StylistChat from "./StylistChat"
-import WakingBanner from "./WakingBanner"
+import StylistChat from "./components/StylistChat"
+import WakingBanner from "./components/WakingBanner"
 import NotFound from "./NotFound"
 
 const App = () => {

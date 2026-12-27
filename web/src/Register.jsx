@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { supabase } from "./lib/supabaseClient"
 import { Link } from "react-router-dom"
-import AuthLayout from "./AuthLayout"
+import AuthLayout from "./components/AuthLayout"
 import "./styles/pages/Auth.css"
 import { rules } from "./lib/passwordRules"
 

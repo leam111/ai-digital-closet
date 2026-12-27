@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { NavLink, useLocation, useNavigate } from "react-router-dom"
-import { supabase } from "./lib/supabaseClient"
-import "./styles/components/AtelierNav.css"
+import { supabase } from "../lib/supabaseClient"
+import "../styles/components/AtelierNav.css"
 
 const NAV_ITEMS = [
   { to: "/closet", label: "My Closet" },

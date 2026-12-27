@@ -4,7 +4,7 @@ import { supabase } from "./lib/supabaseClient"
 import { authFetch } from "./lib/api"
 import { isDemoUser } from "./lib/demo"
 import { rules, firstPasswordProblem } from "./lib/passwordRules"
-import ConfirmModal from "./ConfirmModal"
+import ConfirmModal from "./components/ConfirmModal"
 import "./styles/pages/Settings.css"
 
 const Settings = ({ session }) => {

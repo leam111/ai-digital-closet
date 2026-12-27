@@ -2,7 +2,7 @@ import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import "./styles/pages/Shuffle.css"
 import { authFetch } from "./lib/api"
-import Carousel from "./Carousel"
+import Carousel from "./components/Carousel"
 import { OCCASIONS } from "./lib/occasions"
 
 const Chevron = ({ direction }) => (
