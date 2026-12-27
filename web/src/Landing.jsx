@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from "react"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import "./Landing.css"
 import LandingDemo from "./LandingDemo"
 import { TOPS, BOTTOMS, SHOES, PieceSvg } from "./demoPieces"
+import { supabase } from "./supabaseClient"
+import { DEMO_EMAIL, DEMO_PASSWORD, demoLoginAvailable } from "./demo"
 
 const STEPS = [
   {
@@ -100,10 +102,13 @@ const scrollToDemo = () => {
 }
 
 const Landing = () => {
+  const navigate = useNavigate()
   const [thread, setThread] = useState(INITIAL_THREAD)
   const [draft, setDraft] = useState("")
   const [typing, setTyping] = useState(false)
   const [likedIds, setLikedIds] = useState({})
+  const [demoLoading, setDemoLoading] = useState(false)
+  const [demoError, setDemoError] = useState("")
   const threadRef = useRef(null)
   const replyTimer = useRef(null)
 
@@ -118,6 +123,28 @@ const Landing = () => {
       if (replyTimer.current) clearTimeout(replyTimer.current)
     }
   }, [])
+
+  // logs in with the shared demo account, then opens the closet
+  const handleDemoLogin = async () => {
+    if (demoLoading) return
+    setDemoLoading(true)
+    setDemoError("")
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: DEMO_EMAIL,
+        password: DEMO_PASSWORD,
+      })
+      if (error) {
+        setDemoError("could not open the demo closet right now, please try again")
+        return
+      }
+      navigate("/closet")
+    } catch (err) {
+      setDemoError("could not reach the server, please try again")
+    } finally {
+      setDemoLoading(false)
+    }
+  }
 
   const runPrompt = (rawText) => {
     const clean = rawText.trim()
@@ -191,6 +218,16 @@ const Landing = () => {
               worth repeating.
             </p>
             <div className="lp-actions">
+              {demoLoginAvailable && (
+                <button
+                  type="button"
+                  className="lp-btn"
+                  onClick={handleDemoLogin}
+                  disabled={demoLoading}
+                >
+                  {demoLoading ? "Opening..." : "✦ Open the demo closet"}
+                </button>
+              )}
               <button type="button" className="lp-btn" onClick={scrollToDemo}>
                 ✦ Try the demo
               </button>
@@ -198,6 +235,9 @@ const Landing = () => {
                 Create my closet
               </Link>
             </div>
+            {demoError && (
+              <p className="lp-hero-note" role="alert">{demoError}</p>
+            )}
             <p className="lp-hero-note">
               Instant cutout previews · Lock-and-shuffle rack · Free archive
             </p>
@@ -410,6 +450,16 @@ const Landing = () => {
           </p>
           <div className="lp-actions lp-actions-center">
             <Link to="/register" className="lp-btn">Start my closet</Link>
+            {demoLoginAvailable && (
+              <button
+                type="button"
+                className="lp-btn lp-btn-ghost"
+                onClick={handleDemoLogin}
+                disabled={demoLoading}
+              >
+                {demoLoading ? "Opening..." : "Open the demo closet"}
+              </button>
+            )}
             <button type="button" className="lp-btn lp-btn-ghost" onClick={scrollToDemo}>
               Back to demo
             </button>
