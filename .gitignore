@@ -1,11 +1,31 @@
-venv/
+# ---------- secrets ----------
+# real keys live only in api/.env and web/.env (see the .env.example files)
+.env
+
+# ---------- images ----------
+# photos are never committed (test photos in the root, clothing pictures in web/src/assets)
 *.jpg
 *.jpeg
 *.png
-.env
 
+# ---------- film files: never commit these two ----------
+web/public/cher-cutout.png
+# note: cher.mp4 was committed before this rule existed, so git still tracks it
+web/src/assets/cher.mp4
+
+# ---------- Python ----------
+venv/
+.venv/
 __pycache__/
+.pytest_cache/
 
-
+# ---------- Node / build ----------
 node_modules/
+dist/
+*.log
 
+# ---------- editors and systems ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
