@@ -1062,3 +1062,26 @@
     padding: 0.75rem 0.9rem 0.9rem;
   }
 }
+/* ---------- phones: keep the shuffle demo buttons from crowding ---------- */
+/* ---------- phones: keep the shuffle demo buttons from crowding ---------- */
+@media (max-width: 640px) {
+  /* name on one line, count under it, so all three cards line up */
+  .demo-card-head {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+  }
+
+  .demo-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+  }
+
+  /* the two arrows sit side by side, the Lock button goes under them */
+  .demo-lock {
+    order: 3;
+    width: 100%;
+  }
+}
