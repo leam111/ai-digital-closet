@@ -434,11 +434,10 @@ const Landing = () => {
           </div>
           <ol className="lp-steps">
             {STEPS.map((step) => (
-              <li className={step.soon ? "lp-step is-soon" : "lp-step"} key={step.number}>
+              <li className="lp-step" key={step.number}>
                 <span className="lp-step-number">{step.number}</span>
                 <h3 className="lp-step-title">{step.title}</h3>
                 <p className="lp-step-text">{step.text}</p>
-                {step.soon && <span className="lp-soon">coming soon</span>}
               </li>
             ))}
           </ol>
