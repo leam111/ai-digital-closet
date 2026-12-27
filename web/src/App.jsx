@@ -13,6 +13,8 @@ import AtelierNav from "./AtelierNav"
 import Landing from "./Landing"
 import StylistChat from "./StylistChat"
 import WakingBanner from "./WakingBanner"
+import NotFound from "./NotFound"
+
 const App = () => {
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -54,12 +56,12 @@ const App = () => {
         <Route path="/looks" element={session ? <Looks session={session} /> : <Navigate to="/login" />} />
         <Route path="/overview" element={session ? <Overview session={session} /> : <Navigate to="/login" />} />
         <Route path="/settings" element={session ? <Settings session={session} /> : <Navigate to="/login" />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        {/* any other address shows the 404 page */}
+        <Route path="*" element={<NotFound session={session} />} />
       </Routes>
 
-
       <StylistChat session={session} />
-       <WakingBanner/>
+      <WakingBanner />
     </>
   )
 }

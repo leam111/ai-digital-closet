@@ -1,0 +1,69 @@
+.nf-shell {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: #fffaf3;
+  color: #4a3a3a;
+}
+
+.nf-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 28px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e6d5b8;
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(74, 58, 58, 0.12);
+}
+
+.nf-eyebrow {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #b8935a;
+}
+
+.nf-sparkle {
+  margin-right: 6px;
+}
+
+.nf-title {
+  margin: 14px 0 10px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 40px;
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.nf-text {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #8a7f78;
+}
+
+.nf-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  background: #b8935a;
+  color: #ffffff;
+  border-radius: 999px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.nf-btn:hover {
+  background: #a07f4a;
+}
+
+@media (max-width: 480px) {
+  .nf-title {
+    font-size: 32px;
+  }
+}
