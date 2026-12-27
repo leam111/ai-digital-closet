@@ -245,15 +245,25 @@ def rate_ok(kind, user_id, limit, window_seconds):
 
 AI_LIMIT = 10                 # AI stylist requests per user per hour
 AI_WINDOW_SECONDS = 3600
+# the shared demo account is used by many visitors at once, so it gets a higher limit
+# (still a limit, so nobody can use up the free Gemini quota)
+DEMO_AI_LIMIT = int(os.getenv("DEMO_AI_LIMIT", "60"))
 UPLOAD_LIMIT = 30             # new pieces (background removals) per user per hour
 UPLOAD_WINDOW_SECONDS = 3600
 
 AI_DOWN_NOTICE = "The AI stylist is resting, so these looks come from the basic stylist."
 AI_LIMIT_NOTICE = "You reached the AI limit for now, so these looks come from the basic stylist."
+DEMO_AI_LIMIT_NOTICE = "The AI stylist is busy with other demo visitors, so these looks come from the basic stylist."
 
 
-def ai_allowed(user_id):
-    return rate_ok("ai", user_id, AI_LIMIT, AI_WINDOW_SECONDS)
+def ai_allowed(user):
+    if is_demo(user):
+        return rate_ok("ai", user.id, DEMO_AI_LIMIT, AI_WINDOW_SECONDS)
+    return rate_ok("ai", user.id, AI_LIMIT, AI_WINDOW_SECONDS)
+
+
+def ai_limit_notice(user):
+    return DEMO_AI_LIMIT_NOTICE if is_demo(user) else AI_LIMIT_NOTICE
 
 
 ALLOWED_TYPES=["image/jpeg","image/png","image/webp"]
@@ -631,7 +641,7 @@ def suggest(body: SuggestIn, user=Depends(get_current_user)):
 
     # 1) try the AI stylist first
     if ai_enabled():
-        if ai_allowed(user.id):
+        if ai_allowed(user):
             try:
                 ai_looks = ai_suggest_looks(items, body.occasion, body.note)
                 suggestions = ai_to_suggestions(ai_looks)
@@ -641,7 +651,7 @@ def suggest(body: SuggestIn, user=Depends(get_current_user)):
                 print("Gemini failed, using the basic stylist:", type(error).__name__, str(error)[:150])
                 notice = AI_DOWN_NOTICE
         else:
-            notice = AI_LIMIT_NOTICE
+            notice = ai_limit_notice(user)
 
     # 2) backup: the rule-based stylist
     if suggestions is None:
@@ -669,7 +679,7 @@ def chat(body: ChatIn, user=Depends(get_current_user)):
 
     # 1) try the AI stylist first
     if ai_enabled():
-        if ai_allowed(user.id):
+        if ai_allowed(user):
             try:
                 occasion, intro, ai_looks = ai_chat_looks(items, message, OCCASIONS)
                 suggestions = ai_to_suggestions(ai_looks)
@@ -679,7 +689,7 @@ def chat(body: ChatIn, user=Depends(get_current_user)):
                 print("Gemini failed, using the basic stylist:", type(error).__name__, str(error)[:150])
                 notice = AI_DOWN_NOTICE
         else:
-            notice = AI_LIMIT_NOTICE
+            notice = ai_limit_notice(user)
 
     # 2) backup: guess the occasion from words, then use the rule-based stylist
     if suggestions is None:
