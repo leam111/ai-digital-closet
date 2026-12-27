@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import { supabase } from "./supabaseClient"
 import { authFetch } from "./api"
+import { isDemoUser } from "./demo"
 import { rules, firstPasswordProblem } from "./passwordRules"
 import ConfirmModal from "./ConfirmModal"
 import "./Settings.css"
@@ -28,6 +29,7 @@ const Settings = ({ session }) => {
   const shortId = userId ? `${userId.slice(0, 8)}…` : "—"
   const initials = email.slice(0, 2).toUpperCase()
   const canChangePassword = provider === "email"
+  const demo = isDemoUser(session)
 
   const handleCopyEmail = async () => {
     if (!session?.user?.email) return
@@ -239,105 +241,119 @@ const Settings = ({ session }) => {
             </div>
           </article>
 
-          <article className="atelier-panel password-card">
-            <span className="panel-kicker">SECURITY</span>
-            <h2 className="panel-title">Change password</h2>
-
-            {!canChangePassword ? (
+          {demo ? (
+            <article className="atelier-panel">
+              <span className="panel-kicker">DEMO ACCOUNT</span>
+              <h2 className="panel-title">Shared demo</h2>
               <p className="panel-copy">
-                You signed in with {provider}, so your password is managed there.
+                You are using the shared demo account, so changing the password and
+                deleting the account are turned off here. Create your own account to
+                use every setting.
               </p>
-            ) : (
-              <form className="pw-form" onSubmit={handleChangePassword}>
-                <div className="pw-field">
-                  <label className="pw-label" htmlFor="pw-current">Current password</label>
-                  <input
-                    id="pw-current"
-                    className="pw-input"
-                    type={fieldType}
-                    autoComplete="current-password"
-                    value={currentPassword}
-                    onChange={(e) => setCurrentPassword(e.target.value)}
-                  />
-                </div>
+            </article>
+          ) : (
+            <>
+              <article className="atelier-panel password-card">
+                <span className="panel-kicker">SECURITY</span>
+                <h2 className="panel-title">Change password</h2>
 
-                <div className="pw-field">
-                  <label className="pw-label" htmlFor="pw-new">New password</label>
-                  <input
-                    id="pw-new"
-                    className="pw-input"
-                    type={fieldType}
-                    autoComplete="new-password"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                  />
-                </div>
-
-                <div className="pw-field">
-                  <label className="pw-label" htmlFor="pw-confirm">Confirm new password</label>
-                  <input
-                    id="pw-confirm"
-                    className="pw-input"
-                    type={fieldType}
-                    autoComplete="new-password"
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                  />
-                </div>
-
-                <label className="pw-check">
-                  <input
-                    type="checkbox"
-                    checked={showPasswords}
-                    onChange={(e) => setShowPasswords(e.target.checked)}
-                  />
-                  show passwords
-                </label>
-
-                <ul className="pw-rules">
-                  {rules.map((rule) => (
-                    <li
-                      key={rule.label}
-                      className={rule.test(newPassword) ? "pw-ok" : "pw-bad"}
-                    >
-                      {rule.test(newPassword) ? "✓" : "✗"} {rule.label}
-                    </li>
-                  ))}
-                  <li className={passwordsMatch ? "pw-ok" : "pw-bad"}>
-                    {passwordsMatch ? "✓" : "✗"} passwords match
-                  </li>
-                </ul>
-
-                {pwMessage && (
-                  <p className={pwOk ? "pw-message is-ok" : "pw-message"} role="alert">
-                    {pwMessage}
+                {!canChangePassword ? (
+                  <p className="panel-copy">
+                    You signed in with {provider}, so your password is managed there.
                   </p>
+                ) : (
+                  <form className="pw-form" onSubmit={handleChangePassword}>
+                    <div className="pw-field">
+                      <label className="pw-label" htmlFor="pw-current">Current password</label>
+                      <input
+                        id="pw-current"
+                        className="pw-input"
+                        type={fieldType}
+                        autoComplete="current-password"
+                        value={currentPassword}
+                        onChange={(e) => setCurrentPassword(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="pw-field">
+                      <label className="pw-label" htmlFor="pw-new">New password</label>
+                      <input
+                        id="pw-new"
+                        className="pw-input"
+                        type={fieldType}
+                        autoComplete="new-password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="pw-field">
+                      <label className="pw-label" htmlFor="pw-confirm">Confirm new password</label>
+                      <input
+                        id="pw-confirm"
+                        className="pw-input"
+                        type={fieldType}
+                        autoComplete="new-password"
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                      />
+                    </div>
+
+                    <label className="pw-check">
+                      <input
+                        type="checkbox"
+                        checked={showPasswords}
+                        onChange={(e) => setShowPasswords(e.target.checked)}
+                      />
+                      show passwords
+                    </label>
+
+                    <ul className="pw-rules">
+                      {rules.map((rule) => (
+                        <li
+                          key={rule.label}
+                          className={rule.test(newPassword) ? "pw-ok" : "pw-bad"}
+                        >
+                          {rule.test(newPassword) ? "✓" : "✗"} {rule.label}
+                        </li>
+                      ))}
+                      <li className={passwordsMatch ? "pw-ok" : "pw-bad"}>
+                        {passwordsMatch ? "✓" : "✗"} passwords match
+                      </li>
+                    </ul>
+
+                    {pwMessage && (
+                      <p className={pwOk ? "pw-message is-ok" : "pw-message"} role="alert">
+                        {pwMessage}
+                      </p>
+                    )}
+
+                    <button className="pw-submit" type="submit" disabled={pwLoading}>
+                      {pwLoading ? "Updating..." : "Update password"}
+                    </button>
+                  </form>
                 )}
+              </article>
 
-                <button className="pw-submit" type="submit" disabled={pwLoading}>
-                  {pwLoading ? "Updating..." : "Update password"}
-                </button>
-              </form>
-            )}
-          </article>
-
-          <article className="atelier-panel danger-card">
-            <span className="panel-kicker">DANGER ZONE</span>
-            <h2 className="panel-title">Delete account</h2>
-            <p className="panel-copy">
-              Permanently delete your account, every photo in your closet, all your
-              pieces and all your saved looks. This cannot be undone.
-            </p>
-            <div className="session-footer">
-              <button
-                type="button"
-                className="btn-danger-atelier"
-                onClick={openDelete}
-              >
-                Delete my account
-              </button>
-            </div>
-          </article>
+              <article className="atelier-panel danger-card">
+                <span className="panel-kicker">DANGER ZONE</span>
+                <h2 className="panel-title">Delete account</h2>
+                <p className="panel-copy">
+                  Permanently delete your account, every photo in your closet, all your
+                  pieces and all your saved looks. This cannot be undone.
+                </p>
+                <div className="session-footer">
+                  <button
+                    type="button"
+                    className="btn-danger-atelier"
+                    onClick={openDelete}
+                  >
+                    Delete my account
+                  </button>
+                </div>
+              </article>
+            </>
+          )}
         </section>
 
         {deleteOpen && (
