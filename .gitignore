@@ -7,6 +7,8 @@
 *.jpg
 *.jpeg
 *.png
+# except the app icons: the installable web app needs them in every deploy
+!web/public/icons/*.png
 
 # ---------- film files: never commit these two ----------
 web/public/cher-cutout.png
