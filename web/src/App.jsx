@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from "react-router-dom"
 import Login from "./Login"
 import Closet from "./Closet"
 import { supabase } from "./supabaseClient"
+import { DEMO_MODE } from "./demo"
 import Register from "./Register"
 import Shuffle from "./Shuffle"
 import Looks from "./Looks"
@@ -38,7 +39,17 @@ const App = () => {
         <Route path="/" element={session ? <Navigate to="/closet" replace /> : <Landing />} />
         <Route path="/closet" element={session ? <Closet session={session} /> : <Navigate to="/login" />} />
         <Route path="/login" element={session ? <Navigate to="/closet" /> : <Login />} />
-        <Route path="/register" element={session ? <Navigate to="/closet" /> : <Register />} />
+        {/* on the public demo nobody can register, so this page sends them to the login */}
+        <Route
+          path="/register"
+          element={
+            session
+              ? <Navigate to="/closet" />
+              : DEMO_MODE
+                ? <Navigate to="/login" replace />
+                : <Register />
+          }
+        />
         <Route path="/shuffle" element={session ? <Shuffle session={session} /> : <Navigate to="/login" />} />
         <Route path="/looks" element={session ? <Looks session={session} /> : <Navigate to="/login" />} />
         <Route path="/overview" element={session ? <Overview session={session} /> : <Navigate to="/login" />} />

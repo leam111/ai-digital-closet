@@ -4,7 +4,7 @@ import "./Landing.css"
 import LandingDemo from "./LandingDemo"
 import { TOPS, BOTTOMS, SHOES, PieceSvg } from "./demoPieces"
 import { supabase } from "./supabaseClient"
-import { DEMO_EMAIL, DEMO_PASSWORD, demoLoginAvailable } from "./demo"
+import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "./demo"
 
 const STEPS = [
   {
@@ -198,7 +198,9 @@ const Landing = () => {
         </Link>
         <nav className="lp-top-links" aria-label="Account">
           <Link to="/login" className="lp-link">Log in</Link>
-          <Link to="/register" className="lp-btn lp-btn-small">Create my closet</Link>
+          {!DEMO_MODE && (
+            <Link to="/register" className="lp-btn lp-btn-small">Create my closet</Link>
+          )}
         </nav>
       </header>
 
@@ -231,9 +233,11 @@ const Landing = () => {
               <button type="button" className="lp-btn" onClick={scrollToDemo}>
                 ✦ Try the demo
               </button>
-              <Link to="/register" className="lp-btn lp-btn-ghost">
-                Create my closet
-              </Link>
+              {!DEMO_MODE && (
+                <Link to="/register" className="lp-btn lp-btn-ghost">
+                  Create my closet
+                </Link>
+              )}
             </div>
             {demoError && (
               <p className="lp-hero-note" role="alert">{demoError}</p>
@@ -416,9 +420,11 @@ const Landing = () => {
             </form>
           </div>
 
-          <div className="lp-actions lp-actions-center">
-            <Link to="/register" className="lp-btn">Meet your stylist</Link>
-          </div>
+          {!DEMO_MODE && (
+            <div className="lp-actions lp-actions-center">
+              <Link to="/register" className="lp-btn">Meet your stylist</Link>
+            </div>
+          )}
         </section>
 
         <section className="lp-section">
@@ -449,7 +455,9 @@ const Landing = () => {
             archive anytime.
           </p>
           <div className="lp-actions lp-actions-center">
-            <Link to="/register" className="lp-btn">Start my closet</Link>
+            {!DEMO_MODE && (
+              <Link to="/register" className="lp-btn">Start my closet</Link>
+            )}
             {demoLoginAvailable && (
               <button
                 type="button"

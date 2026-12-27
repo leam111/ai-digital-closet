@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import cherVideo from "./assets/cher.mp4"
 import "./AuthLayout.css"
+import { DEMO_MODE } from "./demo"
 
 const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
   const videoRef = useRef(null)
@@ -80,12 +81,14 @@ const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
                 >
                   Log in
                 </Link>
-                <Link
-                  to="/register"
-                  className={isRegister ? "pill is-active" : "pill"}
-                >
-                  Sign up
-                </Link>
+                {!DEMO_MODE && (
+                  <Link
+                    to="/register"
+                    className={isRegister ? "pill is-active" : "pill"}
+                  >
+                    Sign up
+                  </Link>
+                )}
               </nav>
             </div>
 

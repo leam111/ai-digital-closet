@@ -2,6 +2,7 @@ import { useState } from "react"
 import { supabase } from "./supabaseClient"
 import { Link } from "react-router-dom"
 import AuthLayout from "./AuthLayout"
+import { DEMO_MODE } from "./demo"
 import "./Auth.css"
 
 const EyeIcon = ({ closed }) => (
@@ -116,9 +117,11 @@ const Login = () => {
         </button>
       </form>
 
-      <p className="auth-switch">
-        new here? <Link to="/register">create an account</Link>
-      </p>
+      {!DEMO_MODE && (
+        <p className="auth-switch">
+          new here? <Link to="/register">create an account</Link>
+        </p>
+      )}
     </AuthLayout>
   )
 }
