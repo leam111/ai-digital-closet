@@ -210,7 +210,7 @@ const Landing = () => {
           <div className="lp-hero-text">
             <span className="lp-eyebrow">
               <span className="lp-sparkle" aria-hidden="true">✦</span>
-              BEVERLY HILLS · DIGITAL WARDROBE
+              SMART CLOSET · DIGITAL WARDROBE
             </span>
             <h1 className="lp-title">
               Never say <em>“I have nothing to wear”</em> again.

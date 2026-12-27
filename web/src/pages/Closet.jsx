@@ -324,7 +324,7 @@ const Closet = ({ session }) => {
 
         {!loadingItems && !loadError && items.length === 0 && (
           <div className="atelier-empty">
-            <p className="empty-script">“As if this closet were empty.”</p>
+            <p className="empty-script">“A fresh closet, ready to fill.”</p>
             <p className="empty-sub">
               {canUpload
                 ? "Upload your first piece above to start curating looks."

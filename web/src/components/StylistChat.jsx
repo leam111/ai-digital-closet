@@ -295,7 +295,7 @@ const StylistChat = ({ session }) => {
         </section>
       )}
 
-      {/* Cher cutout launcher + speech bubble */}
+      {/* stylist launcher + speech bubble */}
       <div className="sc-launcher">
         {!open && (
           <button
@@ -321,7 +321,7 @@ const StylistChat = ({ session }) => {
           ) : (
             <img
               src="/cher-cutout.png"
-              alt="Cher stylist"
+              alt="AI stylist"
               className="sc-cher-img"
               onError={() => setLauncherImageFailed(true)}
             />

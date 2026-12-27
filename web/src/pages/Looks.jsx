@@ -156,7 +156,7 @@ const Looks = ({ session }) => {
 
         {!loading && !loadError && looks.length === 0 && (
           <div className="looks-empty">
-            <p className="looks-empty-script">“Nothing saved yet — as if!”</p>
+            <p className="looks-empty-script">“Nothing saved yet.”</p>
             <p className="looks-empty-sub">
               Head to <Link to="/shuffle">Shuffle</Link> to pair your pieces and save your first look.
             </p>

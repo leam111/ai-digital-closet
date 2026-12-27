@@ -58,8 +58,8 @@ const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
             </div>
 
             <div className="lookbook-footer">
-              <span className="lookbook-kicker">CHER’S WARDROBE</span>
-              <p className="lookbook-quote">“Totally crucial.”</p>
+              <span className="lookbook-kicker">YOUR WARDROBE</span>
+              <p className="lookbook-quote">“Dressed in seconds.”</p>
               <p className="lookbook-sub">
                 Smart outfit shuffling, clean cutouts &amp; saved looks.
               </p>
