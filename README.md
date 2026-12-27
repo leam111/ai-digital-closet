@@ -55,14 +55,22 @@ project/
 ├── api/                  FastAPI back end
 │   ├── main.py           routes, auth, limits, demo mode
 │   ├── llm_stylist.py    Gemini stylist + validation of the AI answer
+│   ├── stylist.py        rule-based backup stylist
 │   ├── test_*.py         pytest tests
+│   ├── scripts/          small manual experiments (not part of the app)
 │   ├── requirements.txt
 │   └── requirements-dev.txt
 ├── web/                  React front end
-│   └── src/
+│   ├── src/
+│   │   ├── main.jsx, App.jsx   entry files
+│   │   ├── pages/              one file per route (Landing, Closet, Shuffle, ...)
+│   │   ├── components/         reusable pieces (nav, modal, color picker, stylist chat, ...)
+│   │   ├── styles/             all CSS: theme.css, ui.css, pages/, components/
+│   │   ├── lib/                plain JS helpers (API calls, Supabase client, constants)
+│   │   └── assets/             pictures and video
+│   └── LICENSE
 ├── migrations/           SQL files for the database (run in order)
-├── .github/workflows/    CI: runs the tests on every push
-└── LICENSE
+└── .github/workflows/    CI: runs the tests on every push
 ```
 
 ## API overview
@@ -83,13 +91,13 @@ All routes except `/health` need a valid Supabase JWT (`Authorization: Bearer <t
 
 ## Run it locally
 
-You need Python 3.12, Node.js, and a free [Supabase](https://supabase.com) project.
+You need Python 3.12, Node.js 22 (see `web/.nvmrc`), and a free [Supabase](https://supabase.com) project.
 
 ### 1. Database
 
 1. Create a Supabase project.
 2. In the SQL editor, run the files in `migrations/` **in order** (`001_baseline.sql`, then `002_shoes.sql`).
-3. In Storage, create a **public** bucket named `cutouts`.
+3. `001_baseline.sql` also creates the **public** Storage bucket named `cutouts`. Check in Storage that it is there.
 
 ### 2. API
 
@@ -144,7 +152,7 @@ VITE_API_URL=http://localhost:8000
 npm run dev
 ```
 
-Optional demo build settings: `VITE_DEMO_MODE=true` hides sign-up and adds the demo login button (uses `VITE_DEMO_USER_ID`, `VITE_DEMO_EMAIL`, `VITE_DEMO_PASSWORD`). Everything starting with `VITE_` ends up in the public website, so never put a real secret in it.
+Optional demo build settings: `VITE_DEMO_MODE=true` hides sign-up and turns uploads off. The "Open the demo closet" button appears when `VITE_DEMO_EMAIL` and `VITE_DEMO_PASSWORD` are set, and `VITE_DEMO_USER_ID` marks the shared demo account. Everything starting with `VITE_` ends up in the public website, so never put a real secret in it.
 
 ## Tests
 
@@ -154,7 +162,7 @@ pip install -r requirements-dev.txt
 pytest -v
 ```
 
-35 tests cover the color-family logic and the validation of the AI's answer (rejecting unknown ids, duplicates, wrong categories and malformed JSON). The same tests run on every push with GitHub Actions.
+35 tests cover the color-family logic and the validation of the AI's answer (rejecting unknown ids, garbage ids, duplicates and wrong categories). The same tests run on every push with GitHub Actions.
 
 ## Security notes
 
@@ -184,4 +192,4 @@ pytest -v
 
 ## License
 
-[MIT](LICENSE) © 2026 Léa Mazmanian
+[MIT](web/LICENSE) © 2026 Léa Mazmanian
