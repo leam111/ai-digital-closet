@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { NavLink, useLocation, useNavigate } from "react-router-dom"
 import { supabase } from "../lib/supabaseClient"
+import { APP_NAME } from "../lib/brand"
 import "../styles/components/AtelierNav.css"
 
 const NAV_ITEMS = [
@@ -48,7 +49,7 @@ const AtelierNav = ({ session }) => {
       <div className="atelier-nav-inner">
         <NavLink to="/closet" className="atelier-brand">
           <span className="atelier-brand-mark" aria-hidden="true">✦</span>
-          <span className="atelier-brand-text">AI Digital Closet</span>
+          <span className="atelier-brand-text">{APP_NAME}</span>
         </NavLink>
 
         <nav className="atelier-nav-links atelier-nav-desktop" aria-label="Primary navigation">

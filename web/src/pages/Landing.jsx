@@ -5,6 +5,7 @@ import LandingDemo from "../components/LandingDemo"
 import { TOPS, BOTTOMS, SHOES, PieceSvg } from "../components/demoPieces"
 import { supabase } from "../lib/supabaseClient"
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "../lib/demo"
+import { APP_NAME } from "../lib/brand"
 
 const STEPS = [
   {
@@ -194,7 +195,7 @@ const Landing = () => {
       <header className="lp-top">
         <Link to="/" className="lp-brand">
           <span className="lp-brand-mark" aria-hidden="true">✦</span>
-          <span>AI Digital Closet</span>
+          <span>{APP_NAME}</span>
         </Link>
         <nav className="lp-top-links" aria-label="Account">
           <Link to="/login" className="lp-link">Log in</Link>
@@ -475,7 +476,7 @@ const Landing = () => {
       </main>
 
       <footer className="lp-footer">
-<span>AI Digital Closet · Your wardrobe, styled by AI</span>        <Link to="/login" className="lp-link">Log in</Link>
+<span>{APP_NAME} · Your wardrobe, styled by AI</span>        <Link to="/login" className="lp-link">Log in</Link>
       </footer>
     </div>
   )

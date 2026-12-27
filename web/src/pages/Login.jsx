@@ -3,6 +3,7 @@ import { supabase } from "../lib/supabaseClient"
 import { Link } from "react-router-dom"
 import AuthLayout from "../components/AuthLayout"
 import { DEMO_MODE } from "../lib/demo"
+import { APP_NAME } from "../lib/brand"
 import "../styles/pages/Auth.css"
 
 const EyeIcon = ({ closed }) => (
@@ -59,7 +60,7 @@ const Login = () => {
 
   return (
     <AuthLayout
-      windowTitle="AI DIGITAL CLOSET"
+      windowTitle={APP_NAME.toUpperCase()}
       heading="Welcome back"
       subheading="your closet missed you."
     >

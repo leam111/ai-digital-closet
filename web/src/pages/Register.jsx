@@ -4,6 +4,7 @@ import { Link } from "react-router-dom"
 import AuthLayout from "../components/AuthLayout"
 import "../styles/pages/Auth.css"
 import { rules } from "../lib/passwordRules"
+import { APP_NAME } from "../lib/brand"
 
 
 
@@ -72,7 +73,7 @@ const Register = () => {
 
   return (
     <AuthLayout
-       windowTitle="AI DIGITAL CLOSET"
+       windowTitle={APP_NAME.toUpperCase()}
       heading="Create your closet"
       subheading="upload, shuffle, save your looks."
     >

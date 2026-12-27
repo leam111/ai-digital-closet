@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom"
 import cherVideo from "../assets/cher.mp4"
 import "../styles/components/AuthLayout.css"
 import { DEMO_MODE } from "../lib/demo"
+import { APP_NAME } from "../lib/brand"
 
 const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
   const videoRef = useRef(null)
@@ -71,7 +72,7 @@ const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
             <div className="atelier-toprow">
               <span className="atelier-brand">
                 <span className="brand-mark" aria-hidden="true">✦</span>
-                {windowTitle || "AI DIGITAL CLOSET"}
+                {windowTitle || APP_NAME.toUpperCase()}
               </span>
 
               <nav className="atelier-pills" aria-label="Authentication mode">
