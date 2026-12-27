@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
 import { supabase } from "../lib/supabaseClient"
 import { authFetch } from "../lib/api"
 import { isDemoUser } from "../lib/demo"
@@ -25,8 +24,6 @@ const Settings = ({ session }) => {
 
   const email = session?.user?.email || "Member"
   const provider = session?.user?.app_metadata?.provider || "email"
-  const userId = session?.user?.id || ""
-  const shortId = userId ? `${userId.slice(0, 8)}…` : "—"
   const initials = email.slice(0, 2).toUpperCase()
   const canChangePassword = provider === "email"
   const demo = isDemoUser(session)
