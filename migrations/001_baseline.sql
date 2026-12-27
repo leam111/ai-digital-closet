@@ -1,10 +1,9 @@
--- Baseline schema. Checked against the real database on 2026-12-26:
--- the tables, columns and constraints match (together with 002_shoes.sql).
+-- Baseline schema. Checked against the real database on 2026-12-26: the tables, columns and constraints match (together with 002_shoes.sql).
 create table if not exists closet (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
   user_id uuid not null references auth.users(id),
-  name text not null,
+  name varchar not null,
   category text not null,
   image_path text not null,
   color text,
