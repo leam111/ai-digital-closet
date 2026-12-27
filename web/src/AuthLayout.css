@@ -479,3 +479,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- small phones: keep the Log in / Sign up pills visible ---------- */
+@media (max-width: 480px) {
+  .atelier-toprow {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+
+  /* if the pills do not fit next to the label, they go to the next line, on the right */
+  .atelier-pills {
+    margin-left: auto;
+  }
+
+  .atelier-pills .pill {
+    white-space: nowrap;
+  }
+
+  /* the pill that is not selected is easier to read */
+  .atelier-pills .pill:not(.is-active) {
+    color: var(--ink);
+  }
+}
