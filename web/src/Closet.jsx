@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react"
 import "./Closet.css"
 import { authFetch } from "./api"
+import { isDemoUser, DEMO_MODE } from "./demo"
 import { APP_NAME } from "./brand"
 import ConfirmModal from "./ConfirmModal"
 import Swatch from "./Swatch"
@@ -29,6 +30,10 @@ const Closet = ({ session }) => {
   const [filter, setFilter] = useState("all")
   const [colorFilter, setColorFilter] = useState("all")
   const [search, setSearch] = useState("")
+
+  // the shared demo account cannot change pieces, and on the live demo nobody can upload
+  const demo = isDemoUser(session)
+  const canUpload = !demo && !DEMO_MODE
 
   const loadItems = async () => {
     try {
@@ -202,82 +207,98 @@ const Closet = ({ session }) => {
           </div>
         </header>
 
-        {/* Upload Studio */}
-        <section className="atelier-card upload-studio">
-          <div className="studio-head">
-            <div>
-              <span className="studio-kicker">NEW ARRIVAL</span>
-              <h2 className="studio-title">Add a piece</h2>
-            </div>
-            {address.length > 0 && (
-              <div className="preview-chip">
-                <img className="upload-preview" src={address} alt="your new cutout" />
-                <span>Cutout ready</span>
+        {/* Upload Studio (or a short note in the demo) */}
+        {canUpload ? (
+          <section className="atelier-card upload-studio">
+            <div className="studio-head">
+              <div>
+                <span className="studio-kicker">NEW ARRIVAL</span>
+                <h2 className="studio-title">Add a piece</h2>
               </div>
-            )}
-          </div>
-
-          <div className="form-grid">
-            <label className="studio-field">
-              <span className="studio-label">Piece name</span>
-              <input
-                className="studio-input"
-                type="text"
-                maxLength={50}
-                placeholder="e.g. Yellow plaid blazer"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </label>
-
-            <label className="studio-field">
-              <span className="studio-label">Category</span>
-              <select
-                className="studio-input"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-              >
-                {CATEGORIES.map((c) => (
-                  <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
-                ))}
-              </select>
-            </label>
-
-            <div className="studio-field">
-              <span className="studio-label">Color</span>
-              <ColorPicker
-                hex={colorHex}
-                multicolor={multicolor}
-                onHexChange={setColorHex}
-                onMulticolorChange={setMulticolor}
-              />
+              {address.length > 0 && (
+                <div className="preview-chip">
+                  <img className="upload-preview" src={address} alt="your new cutout" />
+                  <span>Cutout ready</span>
+                </div>
+              )}
             </div>
 
-            <label className="studio-field">
-              <span className="studio-label">Photo</span>
-              <input
-                className="studio-input studio-file"
-                type="file"
-                accept="image/*"
-                onChange={(e) => setFile(e.target.files[0])}
-              />
-            </label>
-          </div>
+            <div className="form-grid">
+              <label className="studio-field">
+                <span className="studio-label">Piece name</span>
+                <input
+                  className="studio-input"
+                  type="text"
+                  maxLength={50}
+                  placeholder="e.g. Yellow plaid blazer"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
 
-          <div className="upload-actions">
-                     <button
-              className="btn-atelier-primary"
-              onClick={handleUpload}
-              disabled={uploading || !colorChosen}
-            >
-              {uploading ? "Cutting out..." : "Upload & Cut Out ✦"}
-            </button>
-            {!colorChosen && !result && (
-              <span className="upload-status">pick a color to continue</span>
-            )}
-            {result && <span className="upload-status">{result}</span>}
-          </div>
-        </section>
+              <label className="studio-field">
+                <span className="studio-label">Category</span>
+                <select
+                  className="studio-input"
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                >
+                  {CATEGORIES.map((c) => (
+                    <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
+                  ))}
+                </select>
+              </label>
+
+              <div className="studio-field">
+                <span className="studio-label">Color</span>
+                <ColorPicker
+                  hex={colorHex}
+                  multicolor={multicolor}
+                  onHexChange={setColorHex}
+                  onMulticolorChange={setMulticolor}
+                />
+              </div>
+
+              <label className="studio-field">
+                <span className="studio-label">Photo</span>
+                <input
+                  className="studio-input studio-file"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => setFile(e.target.files[0])}
+                />
+              </label>
+            </div>
+
+            <div className="upload-actions">
+                       <button
+                className="btn-atelier-primary"
+                onClick={handleUpload}
+                disabled={uploading || !colorChosen}
+              >
+                {uploading ? "Cutting out..." : "Upload & Cut Out ✦"}
+              </button>
+              {!colorChosen && !result && (
+                <span className="upload-status">pick a color to continue</span>
+              )}
+              {result && <span className="upload-status">{result}</span>}
+            </div>
+          </section>
+        ) : (
+          <section className="atelier-card upload-studio">
+            <div className="studio-head">
+              <div>
+                <span className="studio-kicker">DEMO CLOSET</span>
+                <h2 className="studio-title">Look around</h2>
+              </div>
+            </div>
+            <p className="upload-status">
+              {demo
+                ? "This is a shared demo closet, so adding and editing pieces is turned off. Shuffle outfits, ask the AI stylist, and save looks."
+                : "Uploads are turned off in this public demo. Log in with the demo account (the button on the home page) to explore a ready-made closet."}
+            </p>
+          </section>
+        )}
 
         {/* Loading / Error / Empty */}
         {loadingItems && (
@@ -298,7 +319,11 @@ const Closet = ({ session }) => {
         {!loadingItems && !loadError && items.length === 0 && (
           <div className="atelier-empty">
             <p className="empty-script">“As if this closet were empty.”</p>
-            <p className="empty-sub">Upload your first piece above to start curating looks.</p>
+            <p className="empty-sub">
+              {canUpload
+                ? "Upload your first piece above to start curating looks."
+                : "Nothing here yet."}
+            </p>
           </div>
         )}
 
@@ -369,17 +394,19 @@ const Closet = ({ session }) => {
                   )}                </div>
               </div>
 
-              <div className="item-actions">
-                <button className="action-btn" onClick={() => openEdit(item)}>
-                  Edit
-                </button>
-                <button
-                  className="action-btn action-btn-danger"
-                  onClick={() => setItemToDelete(item)}
-                >
-                  Delete
-                </button>
-              </div>
+              {!demo && (
+                <div className="item-actions">
+                  <button className="action-btn" onClick={() => openEdit(item)}>
+                    Edit
+                  </button>
+                  <button
+                    className="action-btn action-btn-danger"
+                    onClick={() => setItemToDelete(item)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              )}
             </article>
           ))}
         </div>
