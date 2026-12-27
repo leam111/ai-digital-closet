@@ -72,7 +72,7 @@ const StylistChat = ({ session }) => {
         notice: data.notice,
         occasion: data.occasion,
       })
-    } catch (err) {
+    } catch {
       addMessage({ role: "error", text: "could not reach the server, please try again" })
     } finally {
       setLoading(false)
@@ -117,7 +117,7 @@ const StylistChat = ({ session }) => {
         return
       }
       setSaveState((prev) => ({ ...prev, [key]: { status: "saved", message: "saved to your looks ♡" } }))
-    } catch (err) {
+    } catch {
       setSaveState((prev) => ({
         ...prev,
         [key]: { status: "error", message: "could not reach the server, please try again" },

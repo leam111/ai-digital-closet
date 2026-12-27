@@ -47,7 +47,7 @@ const Overview = ({ session }) => {
       setItems(await itemsResponse.json())
       setLooks(await looksResponse.json())
       setLoadError("")
-    } catch (error) {
+    } catch {
       setLoadError("could not reach the server, please try again")
     } finally {
       setLoading(false)

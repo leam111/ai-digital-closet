@@ -50,7 +50,7 @@ const Login = () => {
       if (error) {
         setMessage("wrong email or password")
       }
-    } catch (err) {
+    } catch {
       setMessage("could not reach the server, please try again")
     } finally {
       setLoading(false)

@@ -139,7 +139,7 @@ const Landing = () => {
         return
       }
       navigate("/closet")
-    } catch (err) {
+    } catch {
       setDemoError("could not reach the server, please try again")
     } finally {
       setDemoLoading(false)

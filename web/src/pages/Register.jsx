@@ -61,7 +61,7 @@ const Register = () => {
         setDone(true)
         setMessage("account created!")
       }
-    } catch (err) {
+    } catch {
       setMessage("could not reach the server, please try again")
     } finally {
       setLoading(false)

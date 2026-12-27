@@ -109,7 +109,7 @@ const Shuffle = ({ session }) => {
       }
       setMessage("saved ♡")
       setSaved(true)
-    } catch (error) {
+    } catch {
       setMessage("something went wrong, please try again")
     } finally {
       setSaving(false)
@@ -133,7 +133,7 @@ const Shuffle = ({ session }) => {
       const data = await response.json()
       setItems(data)
       setLoadError("")
-    } catch (error) {
+    } catch {
       setLoadError("could not reach the server, please try again")
     } finally {
       setLoadingItems(false)

@@ -95,7 +95,7 @@ const Settings = ({ session }) => {
       setCurrentPassword("")
       setNewPassword("")
       setConfirmPassword("")
-    } catch (error) {
+    } catch {
       setPwMessage("could not reach the server, please try again")
     } finally {
       setPwLoading(false)
@@ -150,7 +150,7 @@ const Settings = ({ session }) => {
       }
 
       await supabase.auth.signOut({ scope: "local" })
-    } catch (error) {
+    } catch {
       setDeleteError("could not reach the server, please try again")
     } finally {
       setDeleting(false)

@@ -36,7 +36,7 @@ const Looks = ({ session }) => {
       const data = await response.json()
       setLooks(data)
       setLoadError("")
-    } catch (error) {
+    } catch {
       setLoadError("could not reach the server, please try again")
     } finally {
       setLoading(false)
@@ -56,7 +56,7 @@ const Looks = ({ session }) => {
         return
       }
       setLooks(looks.filter((look) => look.id !== id))
-    } catch (error) {
+    } catch {
       setActionError("could not reach the server, please try again")
     }
   }
@@ -92,7 +92,7 @@ const Looks = ({ session }) => {
         )
       )
       setLookToEdit(null)
-    } catch (error) {
+    } catch {
       setEditError("could not reach the server, please try again")
     }
   }
