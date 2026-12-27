@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import "./styles/pages/Landing.css"
-import LandingDemo from "./components/LandingDemo"
-import { TOPS, BOTTOMS, SHOES, PieceSvg } from "./components/demoPieces"
-import { supabase } from "./lib/supabaseClient"
-import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "./lib/demo"
+import "../styles/pages/Landing.css"
+import LandingDemo from "../components/LandingDemo"
+import { TOPS, BOTTOMS, SHOES, PieceSvg } from "../components/demoPieces"
+import { supabase } from "../lib/supabaseClient"
+import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "../lib/demo"
 
 const STEPS = [
   {

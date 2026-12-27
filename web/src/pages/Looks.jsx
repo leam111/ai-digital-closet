@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
-import "./styles/pages/Looks.css"
-import { authFetch } from "./lib/api"
-import { isDemoUser } from "./lib/demo"
-import { OCCASIONS } from "./lib/occasions"
-import ConfirmModal from "./components/ConfirmModal"
+import "../styles/pages/Looks.css"
+import { authFetch } from "../lib/api"
+import { isDemoUser } from "../lib/demo"
+import { OCCASIONS } from "../lib/occasions"
+import ConfirmModal from "../components/ConfirmModal"
 
 const pieceNames = (look) =>
   [look.top.name, look.bottom.name, look.shoes ? look.shoes.name : null]

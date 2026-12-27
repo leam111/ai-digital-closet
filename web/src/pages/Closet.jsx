@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react"
-import "./styles/pages/Closet.css"
-import { authFetch } from "./lib/api"
-import { isDemoUser, DEMO_MODE } from "./lib/demo"
-import { APP_NAME } from "./lib/brand"
-import ConfirmModal from "./components/ConfirmModal"
-import Swatch from "./components/Swatch"
-import ColorPicker from "./components/ColorPicker"
-import { COLORS } from "./lib/colors"
-import { CATEGORIES, CATEGORY_LABELS, CATEGORY_PLURALS } from "./lib/categories"
+import "../styles/pages/Closet.css"
+import { authFetch } from "../lib/api"
+import { isDemoUser, DEMO_MODE } from "../lib/demo"
+import { APP_NAME } from "../lib/brand"
+import ConfirmModal from "../components/ConfirmModal"
+import Swatch from "../components/Swatch"
+import ColorPicker from "../components/ColorPicker"
+import { COLORS } from "../lib/colors"
+import { CATEGORIES, CATEGORY_LABELS, CATEGORY_PLURALS } from "../lib/categories"
 
 const Closet = ({ session }) => {
   const [file, setFile] = useState(null)
