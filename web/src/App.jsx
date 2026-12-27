@@ -20,10 +20,12 @@ const App = () => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session)
-      setLoading(false)
-    })
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setSession(data.session))
+      // if the session cannot be read, carry on as "logged out" instead of loading forever
+      .catch(() => setSession(null))
+      .finally(() => setLoading(false))
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       setSession(session)
     })
