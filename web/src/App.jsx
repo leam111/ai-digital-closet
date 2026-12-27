@@ -12,7 +12,7 @@ import Overview from "./Overview"
 import AtelierNav from "./AtelierNav"
 import Landing from "./Landing"
 import StylistChat from "./StylistChat"
-
+import WakingBanner from "./WakingBanner"
 const App = () => {
   const [session, setSession] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -57,7 +57,9 @@ const App = () => {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
+
       <StylistChat session={session} />
+       <WakingBanner/>
     </>
   )
 }

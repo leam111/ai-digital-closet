@@ -8,12 +8,42 @@ export const getToken = async () => {
   return data.session ? data.session.access_token : null
 }
 
+// ---------- "the server is waking up" signal ----------
+// a free host puts the server to sleep when nobody visits,
+// so the first request after a break can take about a minute.
+// if a request is still waiting after 4 seconds, we tell the page (WakingBanner shows a message).
+export const SLOW_EVENT = "api-slow"
+const SLOW_AFTER_MS = 4000
+// these calls are slow on purpose (the AI is thinking), so they never count
+const SLOW_ON_PURPOSE = ["/chat", "/suggest", "/cutout"]
+let slowRequests = 0
+
+const changeSlowRequests = (change) => {
+  slowRequests += change
+  window.dispatchEvent(new CustomEvent(SLOW_EVENT, { detail: slowRequests > 0 }))
+}
+
 // works like fetch, but adds the fresh token for you
 // the path starts with "/" , for example authFetch("/getAll")
 export const authFetch = async (path, options = {}) => {
   const token = await getToken()
-  return fetch(`${API_URL}${path}`, {
-    ...options,
-    headers: { ...(options.headers || {}), Authorization: `Bearer ${token}` },
-  })
+
+  let counted = false
+  let timer = null
+  if (!SLOW_ON_PURPOSE.includes(path)) {
+    timer = setTimeout(() => {
+      counted = true
+      changeSlowRequests(1)
+    }, SLOW_AFTER_MS)
+  }
+
+  try {
+    return await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers: { ...(options.headers || {}), Authorization: `Bearer ${token}` },
+    })
+  } finally {
+    if (timer) clearTimeout(timer)
+    if (counted) changeSlowRequests(-1)
+  }
 }
