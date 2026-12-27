@@ -1,6 +1,10 @@
 import { supabase } from "./supabaseClient"
 
-export const API_URL = import.meta.env.VITE_API_URL
+// on your own computer (npm run dev) a missing VITE_API_URL falls back to the local API,
+// the same address as in .env.example. A production build never guesses an address.
+const LOCAL_API_URL = "http://127.0.0.1:8000"
+export const API_URL =
+  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? LOCAL_API_URL : "")
 
 // asks Supabase for the current token (it gives a fresh one if the old one expired)
 export const getToken = async () => {
