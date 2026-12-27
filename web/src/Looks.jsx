@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import "./Looks.css"
 import { authFetch } from "./api"
+import { isDemoUser } from "./demo"
 import { OCCASIONS } from "./occasions"
 import ConfirmModal from "./ConfirmModal"
 
@@ -21,6 +22,9 @@ const Looks = ({ session }) => {
   const [occasionFilter, setOccasionFilter] = useState("all")
   const [loadError, setLoadError] = useState("")
   const [actionError, setActionError] = useState("")
+
+  // the shared demo account cannot rename looks
+  const demo = isDemoUser(session)
 
   const loadLooks = async () => {
     try {
@@ -220,9 +224,11 @@ const Looks = ({ session }) => {
               </div>
 
               <div className="look-actions">
-                <button className="look-btn" onClick={() => openEdit(look)}>
-                  Edit
-                </button>
+                {!demo && (
+                  <button className="look-btn" onClick={() => openEdit(look)}>
+                    Edit
+                  </button>
+                )}
                 <button
                   className="look-btn look-btn-danger"
                   onClick={() => setLookToDelete(look)}
