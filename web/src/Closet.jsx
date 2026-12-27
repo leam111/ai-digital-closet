@@ -192,8 +192,8 @@ const Closet = ({ session }) => {
           <div className="closet-title-block">
             <span className="closet-eyebrow">
               <span className="closet-sparkle" aria-hidden="true">✦</span>
-              {APP_NAME} · WARDROBE
-            </span>
+              {APP_NAME} · MY PIECES           
+                </span>
             <h1 className="closet-title">My Closet</h1>
             <div className="closet-stats">
               <span><strong>{items.length}</strong> pieces</span>

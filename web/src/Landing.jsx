@@ -194,7 +194,7 @@ const Landing = () => {
       <header className="lp-top">
         <Link to="/" className="lp-brand">
           <span className="lp-brand-mark" aria-hidden="true">✦</span>
-          <span>Atelier</span>
+          <span>AI Digital Closet</span>
         </Link>
         <nav className="lp-top-links" aria-label="Account">
           <Link to="/login" className="lp-link">Log in</Link>
@@ -476,8 +476,7 @@ const Landing = () => {
       </main>
 
       <footer className="lp-footer">
-        <span>Atelier · Digital Wardrobe &amp; Lookbook</span>
-        <Link to="/login" className="lp-link">Log in</Link>
+<span>AI Digital Closet · Your wardrobe, styled by AI</span>        <Link to="/login" className="lp-link">Log in</Link>
       </footer>
     </div>
   )

@@ -59,7 +59,7 @@ const Login = () => {
 
   return (
     <AuthLayout
-      windowTitle="ATELIER · SIGN IN"
+      awindowTitle="AI DIGITAL CLOSET · MEMBERSHIP"
       heading="Welcome back"
       subheading="your closet missed you."
     >

@@ -72,7 +72,7 @@ const Register = () => {
 
   return (
     <AuthLayout
-      windowTitle="ATELIER · MEMBERSHIP"
+       windowTitle="AI DIGITAL CLOSET · MEMBERSHIP"
       heading="Create your closet"
       subheading="upload, shuffle, save your looks."
     >

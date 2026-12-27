@@ -48,7 +48,7 @@ const AtelierNav = ({ session }) => {
       <div className="atelier-nav-inner">
         <NavLink to="/closet" className="atelier-brand">
           <span className="atelier-brand-mark" aria-hidden="true">✦</span>
-          <span className="atelier-brand-text">Atelier</span>
+          <span className="atelier-brand-text">AI Digital Closet</span>
         </NavLink>
 
         <nav className="atelier-nav-links atelier-nav-desktop" aria-label="Primary navigation">

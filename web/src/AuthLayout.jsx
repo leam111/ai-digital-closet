@@ -71,7 +71,7 @@ const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
             <div className="atelier-toprow">
               <span className="atelier-brand">
                 <span className="brand-mark" aria-hidden="true">✦</span>
-                {windowTitle || "ATELIER.EXE"}
+                {windowTitle || "AI DIGITAL CLOSET"}
               </span>
 
               <nav className="atelier-pills" aria-label="Authentication mode">
