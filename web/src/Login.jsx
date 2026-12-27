@@ -1,8 +1,8 @@
 import { useState } from "react"
-import { supabase } from "./supabaseClient"
+import { supabase } from "./lib/supabaseClient"
 import { Link } from "react-router-dom"
 import AuthLayout from "./AuthLayout"
-import { DEMO_MODE } from "./demo"
+import { DEMO_MODE } from "./lib/demo"
 import "./Auth.css"
 
 const EyeIcon = ({ closed }) => (

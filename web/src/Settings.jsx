@@ -1,9 +1,9 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
-import { supabase } from "./supabaseClient"
-import { authFetch } from "./api"
-import { isDemoUser } from "./demo"
-import { rules, firstPasswordProblem } from "./passwordRules"
+import { supabase } from "./lib/supabaseClient"
+import { authFetch } from "./lib/api"
+import { isDemoUser } from "./lib/demo"
+import { rules, firstPasswordProblem } from "./lib/passwordRules"
 import ConfirmModal from "./ConfirmModal"
 import "./Settings.css"
 

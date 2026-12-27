@@ -1,5 +1,5 @@
 import "./ColorPicker.css"
-import { SWATCHES, MULTICOLOR_GRADIENT } from "./colors"
+import { SWATCHES, MULTICOLOR_GRADIENT } from "./lib/colors"
 
 const ColorPicker = ({ hex, multicolor, onHexChange, onMulticolorChange }) => {
   const current = (hex || "").toLowerCase()

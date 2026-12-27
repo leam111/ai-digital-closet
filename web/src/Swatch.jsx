@@ -1,4 +1,4 @@
-import { MULTICOLOR_GRADIENT } from "./colors"
+import { MULTICOLOR_GRADIENT } from "./lib/colors"
 
 const Swatch = ({ color, hex }) => {
   const isMulticolor = color === "multicolor"

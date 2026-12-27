@@ -3,8 +3,8 @@ import { Link, useNavigate } from "react-router-dom"
 import "./Landing.css"
 import LandingDemo from "./LandingDemo"
 import { TOPS, BOTTOMS, SHOES, PieceSvg } from "./demoPieces"
-import { supabase } from "./supabaseClient"
-import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "./demo"
+import { supabase } from "./lib/supabaseClient"
+import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "./lib/demo"
 
 const STEPS = [
   {

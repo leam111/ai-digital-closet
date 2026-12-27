@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import "./Overview.css"
-import { authFetch } from "./api"
-import { COLORS, MULTICOLOR_GRADIENT } from "./colors"
-import { CATEGORIES, CATEGORY_PLURALS } from "./categories"
+import { authFetch } from "./lib/api"
+import { COLORS, MULTICOLOR_GRADIENT } from "./lib/colors"
+import { CATEGORIES, CATEGORY_PLURALS } from "./lib/categories"
 
 const FAMILY_COLORS = {
   black: "#1d1d1d",

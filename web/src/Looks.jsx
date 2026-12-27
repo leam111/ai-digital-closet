@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import "./Looks.css"
-import { authFetch } from "./api"
-import { isDemoUser } from "./demo"
-import { OCCASIONS } from "./occasions"
+import { authFetch } from "./lib/api"
+import { isDemoUser } from "./lib/demo"
+import { OCCASIONS } from "./lib/occasions"
 import ConfirmModal from "./ConfirmModal"
 
 const pieceNames = (look) =>

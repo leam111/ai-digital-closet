@@ -1,9 +1,9 @@
 import { useState } from "react"
-import { supabase } from "./supabaseClient"
+import { supabase } from "./lib/supabaseClient"
 import { Link } from "react-router-dom"
 import AuthLayout from "./AuthLayout"
 import "./Auth.css"
-import { rules } from "./passwordRules"
+import { rules } from "./lib/passwordRules"
 
 
 

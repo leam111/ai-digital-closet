@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { NavLink, useLocation, useNavigate } from "react-router-dom"
-import { supabase } from "./supabaseClient"
+import { supabase } from "./lib/supabaseClient"
 import "./AtelierNav.css"
 
 const NAV_ITEMS = [

@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
 import "./Shuffle.css"
-import { authFetch } from "./api"
+import { authFetch } from "./lib/api"
 import Carousel from "./Carousel"
-import { OCCASIONS } from "./occasions"
+import { OCCASIONS } from "./lib/occasions"
 
 const Chevron = ({ direction }) => (
   <svg
