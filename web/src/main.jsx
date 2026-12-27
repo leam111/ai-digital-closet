@@ -1,11 +1,11 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './theme.css'
+import './styles/theme.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { APP_NAME } from './lib/brand'
-import './theme.css'
-import './ui.css'
+import './styles/theme.css'
+import './styles/ui.css'
 
 document.title = APP_NAME
 

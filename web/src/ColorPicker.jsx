@@ -1,4 +1,4 @@
-import "./ColorPicker.css"
+import "./styles/components/ColorPicker.css"
 import { SWATCHES, MULTICOLOR_GRADIENT } from "./lib/colors"
 
 const ColorPicker = ({ hex, multicolor, onHexChange, onMulticolorChange }) => {

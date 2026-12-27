@@ -3,7 +3,7 @@ import { supabase } from "./lib/supabaseClient"
 import { Link } from "react-router-dom"
 import AuthLayout from "./AuthLayout"
 import { DEMO_MODE } from "./lib/demo"
-import "./Auth.css"
+import "./styles/pages/Auth.css"
 
 const EyeIcon = ({ closed }) => (
   <svg

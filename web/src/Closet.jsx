@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import "./Closet.css"
+import "./styles/pages/Closet.css"
 import { authFetch } from "./lib/api"
 import { isDemoUser, DEMO_MODE } from "./lib/demo"
 import { APP_NAME } from "./lib/brand"

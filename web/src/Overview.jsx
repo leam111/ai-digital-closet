@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
-import "./Overview.css"
+import "./styles/pages/Overview.css"
 import { authFetch } from "./lib/api"
 import { COLORS, MULTICOLOR_GRADIENT } from "./lib/colors"
 import { CATEGORIES, CATEGORY_PLURALS } from "./lib/categories"

@@ -5,7 +5,7 @@ import { authFetch } from "./lib/api"
 import { isDemoUser } from "./lib/demo"
 import { rules, firstPasswordProblem } from "./lib/passwordRules"
 import ConfirmModal from "./ConfirmModal"
-import "./Settings.css"
+import "./styles/pages/Settings.css"
 
 const Settings = ({ session }) => {
   const [copied, setCopied] = useState(false)

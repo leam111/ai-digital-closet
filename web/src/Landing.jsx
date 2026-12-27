@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import "./Landing.css"
+import "./styles/pages/Landing.css"
 import LandingDemo from "./LandingDemo"
 import { TOPS, BOTTOMS, SHOES, PieceSvg } from "./demoPieces"
 import { supabase } from "./lib/supabaseClient"

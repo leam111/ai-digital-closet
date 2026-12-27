@@ -1,4 +1,4 @@
-import "./ConfirmModal.css"
+import "./styles/components/ConfirmModal.css"
 
 const ConfirmModal = ({
   title,

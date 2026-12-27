@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
-import "./Shuffle.css"
+import "./styles/pages/Shuffle.css"
 import { authFetch } from "./lib/api"
 import Carousel from "./Carousel"
 import { OCCASIONS } from "./lib/occasions"

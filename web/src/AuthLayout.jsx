@@ -1,7 +1,7 @@
 import { useRef, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
 import cherVideo from "./assets/cher.mp4"
-import "./AuthLayout.css"
+import "./styles/components/AuthLayout.css"
 import { DEMO_MODE } from "./lib/demo"
 
 const AuthLayout = ({ windowTitle, heading, subheading, children }) => {

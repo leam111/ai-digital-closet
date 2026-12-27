@@ -1,4 +1,4 @@
-import "./Carousel.css"
+import "./styles/components/Carousel.css"
 
 const STEP = 115
 

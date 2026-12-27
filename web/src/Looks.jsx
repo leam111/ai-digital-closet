@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Link } from "react-router-dom"
-import "./Looks.css"
+import "./styles/pages/Looks.css"
 import { authFetch } from "./lib/api"
 import { isDemoUser } from "./lib/demo"
 import { OCCASIONS } from "./lib/occasions"

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import "./NotFound.css"
+import "./styles/pages/NotFound.css"
 
 // shown when the address does not exist, for example /banana
 const NotFound = ({ session }) => (

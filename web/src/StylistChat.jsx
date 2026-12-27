@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react"
 import { Link } from "react-router-dom"
-import "./StylistChat.css"
+import "./styles/components/StylistChat.css"
 import { API_URL } from "./lib/api"
 import { authFetch } from "./lib/api"
 
