@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import "../styles/pages/Closet.css"
 import { authFetch } from "../lib/api"
 import { isDemoUser, DEMO_MODE } from "../lib/demo"
@@ -27,6 +27,8 @@ const Closet = ({ session }) => {
   const [editColorHex, setEditColorHex] = useState("")
   const [editMulticolor, setEditMulticolor] = useState(false)
   const [editError, setEditError] = useState("")
+  // true while an edit is being saved, so a double click does not send it twice
+  const savingEdit = useRef(false)
   const [filter, setFilter] = useState("all")
   const [colorFilter, setColorFilter] = useState("all")
   const [search, setSearch] = useState("")
@@ -130,11 +132,13 @@ const Closet = ({ session }) => {
   }
 
   const saveItemEdit = async () => {
+    if (savingEdit.current) return
     const id = itemToEdit.id
     if (!editMulticolor && editColorHex === "") {
       setEditError("pick a color for this piece")
       return
     }
+    savingEdit.current = true
     try {
       const response = await authFetch(`/closet/${id}`, {
         method: "PATCH",
@@ -163,6 +167,8 @@ const Closet = ({ session }) => {
       setResult("item updated")
     } catch {
       setEditError("could not reach the server, please try again")
+    } finally {
+      savingEdit.current = false
     }
   }
 

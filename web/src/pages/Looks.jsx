@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { Link } from "react-router-dom"
 import "../styles/pages/Looks.css"
 import { authFetch } from "../lib/api"
@@ -22,6 +22,8 @@ const Looks = ({ session }) => {
   const [occasionFilter, setOccasionFilter] = useState("all")
   const [loadError, setLoadError] = useState("")
   const [actionError, setActionError] = useState("")
+  // true while an edit is being saved, so a double click does not send it twice
+  const savingEdit = useRef(false)
 
   // the shared demo account cannot rename looks
   const demo = isDemoUser(session)
@@ -69,7 +71,9 @@ const Looks = ({ session }) => {
   }
 
   const saveEdit = async () => {
+    if (savingEdit.current) return
     const id = lookToEdit.id
+    savingEdit.current = true
     try {
       const response = await authFetch(`/outfits/${id}`, {
         method: "PATCH",
@@ -94,6 +98,8 @@ const Looks = ({ session }) => {
       setLookToEdit(null)
     } catch {
       setEditError("could not reach the server, please try again")
+    } finally {
+      savingEdit.current = false
     }
   }
 
