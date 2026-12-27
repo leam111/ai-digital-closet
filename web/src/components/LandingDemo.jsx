@@ -77,6 +77,9 @@ const LandingDemo = () => {
 
   const allLocked = locks.top && locks.bottom && locks.shoe
 
+  // without the sample pictures (for example in a fresh clone) there is nothing to shuffle
+  if (!TOPS.length || !BOTTOMS.length || !SHOES.length) return null
+
   return (
     <div className="demo">
       <div className="demo-topbar">
