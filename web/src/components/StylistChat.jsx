@@ -329,7 +329,11 @@ const StylistChat = ({ session }) => {
 
             {loading && (
               <div className="sc-msg sc-msg-stylist">
-                <p className="sc-bubble sc-bubble-stylist sc-typing">Styling...</p>
+                <div className="sc-bubble sc-bubble-stylist sc-dots" role="status" aria-label="The stylist is typing">
+                  <span className="sc-dot" />
+                  <span className="sc-dot" />
+                  <span className="sc-dot" />
+                </div>
               </div>
             )}
           </div>
