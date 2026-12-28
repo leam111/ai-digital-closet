@@ -597,3 +597,35 @@ body:has(.confirm-backdrop) .sc-teaser {
     animation: none;
   }
 }
+
+/* ---------- the chat header with the hanger ---------- */
+.sc-head-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+}
+
+.sc-head-hanger {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--sc-gold-light);
+}
+
+.sc-head-actions .sc-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  line-height: 1;
+}
+
+.sc-head-actions .sc-close:hover {
+  background: var(--sc-cream);
+}
+
+.sc-head-actions button:focus-visible {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: 1px;
+}

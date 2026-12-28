@@ -194,8 +194,9 @@ const StylistChat = ({ session }) => {
       {open && (
         <section className="sc-panel" aria-label="Stylist chat">
           <header className="sc-head">
-            <span className="sc-head-title">
-              <span className="sc-head-sparkle" aria-hidden="true">✦</span> Your Stylist
+            <span className="sc-head-title sc-head-brand">
+              <img src="/icons/favicon.svg" alt="" className="sc-head-hanger" />
+              Stylist
             </span>
             <div className="sc-head-actions">
               {messages.length > 0 && (
