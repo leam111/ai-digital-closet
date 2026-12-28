@@ -4,10 +4,13 @@ import cherVideo from "../assets/cher.mp4"
 import "../styles/components/AuthLayout.css"
 import { DEMO_MODE } from "../lib/demo"
 import { APP_NAME } from "../lib/brand"
+import { prefersReducedMotion } from "../lib/motion"
 
 const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
   const videoRef = useRef(null)
-  const [paused, setPaused] = useState(false)
+  const [paused, setPaused] = useState(prefersReducedMotion)
+  // with "less movement" on, the film waits until the visitor presses Play
+  const [startPaused] = useState(prefersReducedMotion)
   const { pathname } = useLocation()
   const isRegister = pathname.includes("register")
 
@@ -34,7 +37,7 @@ const AuthLayout = ({ windowTitle, heading, subheading, children }) => {
               ref={videoRef}
               className="lookbook-video"
               src={cherVideo}
-              autoPlay
+              autoPlay={!startPaused}
               loop
               muted
               playsInline

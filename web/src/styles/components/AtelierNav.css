@@ -204,8 +204,8 @@
   outline-offset: 2px;
 }
 
-/* the full menu needs about 875px */
-@media (max-width: 900px) {
+/* the full menu needs about 875px. 56.25em = 900px, and it grows with the browser's text size */
+@media (max-width: 56.25em) {
   .atelier-nav-desktop {
     display: none;
   }
@@ -237,7 +237,7 @@
 
   .atelier-mobile-drawer.is-open {
     /* scrolls when the phone is held sideways (62px = the menu bar) */
-    max-height: min(360px, calc(100dvh - 62px));
+    max-height: min(22.5rem, calc(100dvh - 62px));
     overflow-y: auto;
     opacity: 1;
     border-bottom-color: var(--line);

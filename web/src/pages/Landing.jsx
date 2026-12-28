@@ -6,6 +6,7 @@ import { TOPS, BOTTOMS, SHOES, PieceSvg } from "../components/demoPieces"
 import { supabase } from "../lib/supabaseClient"
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "../lib/demo"
 import { APP_NAME } from "../lib/brand"
+import { scrollBehavior } from "../lib/motion"
 
 const STEPS = [
   {
@@ -99,7 +100,7 @@ const buildSampleReply = (prompt) => {
 
 const scrollToDemo = () => {
   const demo = document.getElementById("demo")
-  if (demo) demo.scrollIntoView({ behavior: "smooth", block: "start" })
+  if (demo) demo.scrollIntoView({ behavior: scrollBehavior(), block: "start" })
 }
 
 const Landing = () => {
@@ -116,7 +117,7 @@ const Landing = () => {
   useEffect(() => {
     const el = threadRef.current
     if (!el) return
-    el.scrollTo({ top: el.scrollHeight, behavior: "smooth" })
+    el.scrollTo({ top: el.scrollHeight, behavior: scrollBehavior() })
   }, [thread, typing])
 
   useEffect(() => {

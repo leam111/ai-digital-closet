@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react"
 import { Link } from "react-router-dom"
 import "../styles/components/StylistChat.css"
 import { authFetch } from "../lib/api"
+import { scrollBehavior } from "../lib/motion"
 
 // examples the user can click, so the chat is never empty
 const IDEAS = [
@@ -107,9 +108,9 @@ const StylistChat = ({ session }) => {
     const last = messages[messages.length - 1]
     const element = document.getElementById(`chat-msg-${last.id}`)
     if (last.role === "stylist" && element) {
-      list.scrollTo({ top: element.offsetTop - 8, behavior: "smooth" })
+      list.scrollTo({ top: element.offsetTop - 8, behavior: scrollBehavior() })
     } else {
-      list.scrollTo({ top: list.scrollHeight, behavior: "smooth" })
+      list.scrollTo({ top: list.scrollHeight, behavior: scrollBehavior() })
     }
   }, [messages, loading, open])
 

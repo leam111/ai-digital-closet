@@ -1,9 +1,12 @@
 /* Small-screen fixes for the whole app.
    main.jsx loads this file last, so these rules win over the page styles.
-   Every rule sits inside a media query: normal desktop windows never use them. */
+   Every rule sits inside a media query: normal desktop windows never use them.
+
+   Sizes in em follow the browser's text size: with 200% text a laptop gets the
+   tablet rules. With normal text 1em = 16px, so 64em = 1024px. */
 
 /* ---------- phones and tablets ---------- */
-@media (max-width: 1024px) {
+@media (max-width: 64em) {
   /* iPhones zoom the page when a focused field has text smaller than 16px */
   .studio-input:not(.studio-file),
   .confirm-input,
@@ -147,14 +150,14 @@
 }
 
 /* ---------- the open menu: the chat button must not sit on top of Logout ---------- */
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   body:has(.atelier-mobile-drawer.is-open) .sc-launcher {
     display: none;
   }
 }
 
 /* ---------- filter pills that fit in one row ---------- */
-@media (min-width: 721px) and (max-width: 1024px) {
+@media (min-width: 721px) and (max-width: 64em) {
   .filter-bar .filter-pill {
     position: relative;
   }
@@ -201,7 +204,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .save-form {
     min-width: 0;
     flex-basis: 100%;
@@ -212,7 +215,9 @@
     white-space: normal;
     overflow-wrap: anywhere;
   }
+}
 
+@media (max-width: 47.5em) {
   /* long button labels wrap inside the button */
   .confirm-cancel,
   .confirm-ok {
@@ -224,7 +229,7 @@
 }
 
 /* ---------- very small phones ---------- */
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
   .atelier-brand {
     font-size: 1.3rem;
   }
@@ -246,7 +251,7 @@
 }
 
 /* ---------- windows (edit / delete) scroll when they are taller than the screen ---------- */
-@media (max-width: 1024px), (max-height: 640px) {
+@media (max-width: 64em), (max-height: 40em) {
   .confirm-backdrop {
     align-items: flex-start;
     overflow-y: auto;
@@ -258,7 +263,7 @@
 }
 
 /* ---------- phones held sideways: the chat uses the full height, next to its button ---------- */
-@media (max-height: 500px) and (max-width: 1024px) {
+@media (max-height: 31.25em) and (max-width: 64em) {
   .sc-panel {
     top: 12px;
     right: 84px;
@@ -266,5 +271,162 @@
     left: auto;
     width: min(380px, calc(100vw - 96px));
     height: auto;
+  }
+}
+
+/* ---------- login and register: one column (58.75em = 940px, like AuthLayout.css) ---------- */
+@media (max-width: 58.75em) {
+  .atelier-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- tiny screens (18em = 288px), and phones with very large text ---------- */
+@media (max-width: 18em) {
+  .atelier-nav-inner {
+    gap: 0.4rem;
+  }
+
+  .atelier-brand,
+  .lp-brand {
+    min-width: 0;
+    flex-shrink: 1;
+    font-size: min(1.3rem, 7vw);
+    line-height: 1.1;
+  }
+
+  .closet-title,
+  .looks-heading,
+  .shuffle-title,
+  .settings-heading,
+  .overview-heading,
+  .atelier-title,
+  .lp-title {
+    font-size: min(2.5rem, 14vw);
+    overflow-wrap: anywhere;
+  }
+
+  .lp-h2,
+  .lp-final-title,
+  .lookbook-quote {
+    font-size: min(2.2rem, 11vw);
+  }
+
+  .closet-eyebrow,
+  .looks-eyebrow,
+  .shuffle-eyebrow,
+  .settings-eyebrow,
+  .overview-eyebrow,
+  .lp-eyebrow {
+    display: inline;
+    letter-spacing: 0.05em;
+  }
+
+  .closet-stats,
+  .shuffle-stats,
+  .looks-stats,
+  .meta-row,
+  .profile-top,
+  .piece-buttons,
+  .piece-top,
+  .lookbook-topbar,
+  .lp-top-links,
+  .lp-chat-bar,
+  .lp-chat-look-head,
+  .demo-topbar,
+  .sc-look-head {
+    flex-wrap: wrap;
+  }
+
+  .atelier-frame,
+  .looks-grid,
+  .item-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .atelier-lookbook {
+    padding: 0.5rem;
+  }
+
+  .lookbook-topbar,
+  .lookbook-footer {
+    padding: 0.75rem;
+  }
+
+  .atelier-auth {
+    padding: 1rem;
+  }
+
+  .confirm-backdrop {
+    padding: 0.5rem;
+  }
+
+  .confirm-box {
+    padding: 1rem;
+  }
+
+  .confirm-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* one-line buttons grow when their text needs two lines */
+  .lp-btn,
+  .lp-top .lp-btn-small,
+  .surprise-btn,
+  .save-btn,
+  .demo-surprise,
+  .btn-atelier-primary,
+  .btn-secondary-atelier,
+  .btn-danger-atelier,
+  .pw-submit {
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 0.5rem 0.9rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .save-input,
+  .filter-select {
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .demo-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .piece-buttons {
+    flex-shrink: 1;
+  }
+
+  .atelier-pills,
+  .lp-footer {
+    flex-wrap: wrap;
+  }
+
+  .atelier-toprow {
+    margin-bottom: 1rem;
+  }
+
+  .lookbook-tag {
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+
+/* ---------- visitors who asked their device for less movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
   }
 }
