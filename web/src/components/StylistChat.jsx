@@ -5,9 +5,9 @@ import { authFetch } from "../lib/api"
 
 // examples the user can click, so the chat is never empty
 const IDEAS = [
-  "I have a date tonight and it is raining",
-  "Something comfy for a work day",
-  "A cute look for a birthday party",
+  "Date tonight, it is raining",
+  "Casual brunch with friends",
+  "Office day, smart but comfy",
 ]
 
 // the teaser is the small speech bubble next to the launcher button
