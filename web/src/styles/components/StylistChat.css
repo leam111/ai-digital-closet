@@ -676,3 +676,9 @@ body:has(.confirm-backdrop) .sc-teaser {
   outline: 2px solid var(--sc-ink);
   outline-offset: 2px;
 }
+
+/* hidden while it would cover a button or a form field; it fades in again when the spot is free */
+.sc-teaser.is-blocked {
+  visibility: hidden;
+  animation: none;
+}

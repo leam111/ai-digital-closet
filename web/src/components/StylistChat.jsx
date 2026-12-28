@@ -31,6 +31,23 @@ const rememberTeaserDismissed = () => {
   }
 }
 
+// true when the teaser would sit on top of a button, a link or a form field of the page
+const coversPageControl = (teaser) => {
+  const box = teaser.getBoundingClientRect()
+  const controls = document.querySelectorAll("button, a, input, select, textarea, label")
+  return Array.from(controls).some((control) => {
+    if (control.closest(".sc-launcher")) return false
+    const other = control.getBoundingClientRect()
+    return (
+      other.width > 0 &&
+      other.left < box.right &&
+      other.right > box.left &&
+      other.top < box.bottom &&
+      other.bottom > box.top
+    )
+  })
+}
+
 const StylistChat = ({ session }) => {
   const [open, setOpen] = useState(false)
   // every bubble: { id, role: "user" | "stylist" | "error", text, ... }
@@ -44,7 +61,11 @@ const StylistChat = ({ session }) => {
   const launcherRef = useRef(null)
   const [teaserDismissed, setTeaserDismissed] = useState(wasTeaserDismissed)
   const [teaserReady, setTeaserReady] = useState(false)
+  // starts as true, so the teaser never flashes over a button before the first check
+  const [teaserBlocked, setTeaserBlocked] = useState(true)
+  const teaserRef = useRef(null)
   const loggedIn = Boolean(session)
+  const showTeaser = !open && teaserReady && !teaserDismissed
 
   // the chat only exists for logged-in users, so the 3 seconds start there
   useEffect(() => {
@@ -55,6 +76,29 @@ const StylistChat = ({ session }) => {
       setTeaserReady(false)
     }
   }, [loggedIn, teaserDismissed])
+
+  // check again when the page scrolls or changes size: the teaser hides while it covers a control
+  useEffect(() => {
+    if (!showTeaser) return
+    let frame = null
+    const check = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        if (teaserRef.current) setTeaserBlocked(coversPageControl(teaserRef.current))
+      })
+    }
+    check()
+    const observer = new ResizeObserver(check)
+    observer.observe(document.body)
+    window.addEventListener("scroll", check, { passive: true })
+    window.addEventListener("resize", check)
+    return () => {
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener("scroll", check)
+      window.removeEventListener("resize", check)
+    }
+  }, [showTeaser])
 
   // keep the chat scrolled: answers start at their top, everything else goes to the bottom
   useEffect(() => {
@@ -356,8 +400,8 @@ const StylistChat = ({ session }) => {
 
       {/* stylist launcher + teaser */}
       <div className="sc-launcher">
-        {!open && teaserReady && !teaserDismissed && (
-          <div className="sc-teaser">
+        {showTeaser && (
+          <div ref={teaserRef} className={teaserBlocked ? "sc-teaser is-blocked" : "sc-teaser"}>
             <button type="button" className="sc-teaser-text" onClick={handleTeaserOpen}>
               Need help choosing an outfit? <span aria-hidden="true">✦</span>
             </button>
