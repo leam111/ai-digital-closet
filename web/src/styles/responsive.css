@@ -1,0 +1,270 @@
+/* Small-screen fixes for the whole app.
+   main.jsx loads this file last, so these rules win over the page styles.
+   Every rule sits inside a media query: normal desktop windows never use them. */
+
+/* ---------- phones and tablets ---------- */
+@media (max-width: 1024px) {
+  /* iPhones zoom the page when a focused field has text smaller than 16px */
+  .studio-input:not(.studio-file),
+  .confirm-input,
+  .pw-input,
+  .save-input,
+  .lp-chat-input,
+  .sc-input {
+    font-size: max(1rem, 16px);
+  }
+
+  /* an open window (edit / delete) goes above the menu bar and the chat button */
+  :is(.closet-container, .looks-container, .settings-container):has(.confirm-backdrop) {
+    z-index: 45;
+  }
+
+  body:has(.confirm-backdrop) .sc-launcher {
+    display: none;
+  }
+
+  /* the "waking up" message goes under the menu bar, so the menu stays usable */
+  .waking-banner {
+    top: 72px;
+    width: max-content;
+    border-radius: 20px;
+  }
+
+  /* dvh = the height that is really visible when the browser bars are open */
+  .sc-panel {
+    height: min(620px, calc(100dvh - 120px));
+  }
+
+  /* ---------- bigger tap areas, same look ----------
+     an invisible ::after makes the area at least 44 x 44 px */
+  a.atelier-brand,
+  .atelier-nav-link,
+  .atelier-nav-logout,
+  .atelier-burger,
+  .lp-brand,
+  .lp-link,
+  .lp-btn-small,
+  .lp-chat-save,
+  .lp-chat-reset,
+  .lookbook-toggle,
+  .atelier-pills .pill,
+  .auth-switch a,
+  .action-btn,
+  .look-btn,
+  .lock-btn,
+  .ov-btn,
+  .arrow-btn,
+  .btn-atelier-ghost,
+  .btn-secondary-atelier,
+  .confirm-cancel,
+  .confirm-ok,
+  .pw-check,
+  .sc-chip,
+  .sc-save,
+  .sc-reset,
+  .sc-send,
+  .sc-head-actions .sc-close,
+  .sc-teaser-close,
+  .demo-arrow,
+  .demo-lock,
+  .lp-chat-chip,
+  .swatch-btn {
+    position: relative;
+  }
+
+  a.atelier-brand::after,
+  .atelier-nav-link::after,
+  .atelier-nav-logout::after,
+  .atelier-burger::after,
+  .lp-brand::after,
+  .lp-link::after,
+  .lp-btn-small::after,
+  .lp-chat-save::after,
+  .lp-chat-reset::after,
+  .lookbook-toggle::after,
+  .atelier-pills .pill::after,
+  .auth-switch a::after,
+  .action-btn::after,
+  .look-btn::after,
+  .lock-btn::after,
+  .ov-btn::after,
+  .arrow-btn::after,
+  .btn-atelier-ghost::after,
+  .btn-secondary-atelier::after,
+  .confirm-cancel::after,
+  .confirm-ok::after,
+  .pw-check::after,
+  .eye-btn::after,
+  .sc-chip::after,
+  .sc-save::after,
+  .sc-reset::after,
+  .sc-send::after,
+  .sc-head-actions .sc-close::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+
+  /* buttons that sit close together: the areas grow only up to the middle
+     of the gap, so a tap never hits the button next to it */
+  .sc-teaser-close::after,
+  .demo-arrow::after,
+  .demo-lock::after,
+  .lp-chat-chip::after,
+  .swatch-btn::after {
+    content: "";
+    position: absolute;
+  }
+
+  .sc-teaser-close::after {
+    inset: -12px -8px 0 -4px;
+  }
+
+  .demo-arrow::after {
+    inset: -6px -4px -6px -8px;
+  }
+
+  .demo-lock ~ .demo-arrow::after {
+    inset: -6px -8px -6px -4px;
+  }
+
+  .demo-lock::after {
+    inset: -6px -3px;
+  }
+
+  .lp-chat-chip::after {
+    inset: -4px;
+  }
+
+  .swatch-btn::after {
+    inset: -4px;
+    border-radius: 50%;
+  }
+}
+
+/* ---------- the open menu: the chat button must not sit on top of Logout ---------- */
+@media (max-width: 900px) {
+  body:has(.atelier-mobile-drawer.is-open) .sc-launcher {
+    display: none;
+  }
+}
+
+/* ---------- filter pills that fit in one row ---------- */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .filter-bar .filter-pill {
+    position: relative;
+  }
+
+  .filter-bar .filter-pill::after {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+}
+
+/* ---------- settings: long emails must not push the cards off the screen ---------- */
+@media (max-width: 820px) {
+  .settings-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  /* the "Log in" links were hidden here, so there was no way to the login page */
+  .lp-footer .lp-link,
+  .lp-top-links .lp-link:only-child {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .lp-footer {
+    align-items: center;
+  }
+
+  /* the Lock button sits under the two arrows here */
+  .demo-arrow::after {
+    inset: -12px -3px -3px -13px;
+  }
+
+  .demo-lock ~ .demo-arrow::after {
+    inset: -12px -13px -3px -3px;
+  }
+
+  .demo-lock::after {
+    inset: -3px 0 -13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .save-form {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  /* show the whole piece name instead of cutting it off */
+  .piece-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* long button labels wrap inside the button */
+  .confirm-cancel,
+  .confirm-ok {
+    height: auto;
+    min-height: 42px;
+    padding: 0.4rem 0.6rem;
+    line-height: 1.25;
+  }
+}
+
+/* ---------- very small phones ---------- */
+@media (max-width: 360px) {
+  .atelier-brand {
+    font-size: 1.3rem;
+  }
+
+  .atelier-burger {
+    flex-shrink: 0;
+  }
+
+  .lp-brand {
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+
+  .lp-top .lp-btn-small {
+    flex-shrink: 0;
+    padding: 0 0.8rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- windows (edit / delete) scroll when they are taller than the screen ---------- */
+@media (max-width: 1024px), (max-height: 640px) {
+  .confirm-backdrop {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .confirm-box {
+    margin: auto;
+  }
+}
+
+/* ---------- phones held sideways: the chat uses the full height, next to its button ---------- */
+@media (max-height: 500px) and (max-width: 1024px) {
+  .sc-panel {
+    top: 12px;
+    right: 84px;
+    bottom: 12px;
+    left: auto;
+    width: min(380px, calc(100vw - 96px));
+    height: auto;
+  }
+}
