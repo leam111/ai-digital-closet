@@ -286,7 +286,7 @@ async def getAll(user=Depends(get_current_user)):
         .order("id")
         .execute()
     )
-        print("DEBUG getAll -> user.id:", user.id, "rows:", len(result.data))
+    print("DEBUG getAll -> user.id:", user.id, "rows:", len(result.data))
     for item in result.data:
         path = item["image_path"]
         item["url"] = (
@@ -294,6 +294,7 @@ async def getAll(user=Depends(get_current_user)):
             else supabase.storage.from_("cutouts").get_public_url(path)
         )
     return result.data
+
 
 
 
