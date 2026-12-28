@@ -282,13 +282,18 @@ async def getAll(user=Depends(get_current_user)):
     result = (
         supabase.table("closet")
         .select("*")
-        .eq("user_id", user.id)
+        .eq("user_id", str(user.id))
         .order("id")
         .execute()
     )
     for item in result.data:
-        item["url"] = supabase.storage.from_("cutouts").get_public_url(item["image_path"])
+        path = item["image_path"]
+        item["url"] = (
+            path if path.startswith("http")
+            else supabase.storage.from_("cutouts").get_public_url(path)
+        )
     return result.data
+
 
 
 def check_quality(photo):
