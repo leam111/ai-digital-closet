@@ -521,3 +521,79 @@
     transition: none;
   }
 }
+
+/* ---------- the teaser next to the launcher ---------- */
+.sc-teaser {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  /* 110px = the launcher, the gap and the screen edges */
+  max-width: min(220px, calc(100vw - 110px));
+  background: var(--sc-cream);
+  border: 1px solid var(--sc-gold);
+  border-radius: 16px 16px 4px 16px;
+  box-shadow: 0 6px 18px rgba(74, 58, 58, 0.15);
+  animation: sc-teaser-in 0.4s ease both;
+}
+
+.sc-teaser-text {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0 10px 14px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--sc-ink);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: break-word;
+  cursor: pointer;
+}
+
+.sc-teaser-text span {
+  color: var(--sc-gold);
+}
+
+.sc-teaser-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sc-ink);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sc-teaser-close:hover {
+  background: var(--sc-rose);
+}
+
+.sc-teaser-text:focus-visible,
+.sc-teaser-close:focus-visible {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: -2px;
+}
+
+/* never on top of the buttons of an open edit / delete window */
+body:has(.confirm-backdrop) .sc-teaser {
+  display: none;
+}
+
+@keyframes sc-teaser-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-teaser {
+    animation: none;
+  }
+}

@@ -10,6 +10,27 @@ const IDEAS = [
   "A cute look for a birthday party",
 ]
 
+// the teaser is the small speech bubble next to the launcher button
+const TEASER_DELAY_MS = 3000
+const TEASER_KEY = "stylist-teaser-dismissed"
+
+// storage can fail (for example in a private window), so both helpers use try/catch
+const wasTeaserDismissed = () => {
+  try {
+    return localStorage.getItem(TEASER_KEY) === "yes"
+  } catch {
+    return false
+  }
+}
+
+const rememberTeaserDismissed = () => {
+  try {
+    localStorage.setItem(TEASER_KEY, "yes")
+  } catch {
+    // not saved: the teaser stays hidden until the next page load
+  }
+}
+
 const StylistChat = ({ session }) => {
   const [open, setOpen] = useState(false)
   // every bubble: { id, role: "user" | "stylist" | "error", text, ... }
@@ -20,6 +41,20 @@ const StylistChat = ({ session }) => {
   const [saveState, setSaveState] = useState({})
   const nextId = useRef(1)
   const listRef = useRef(null)
+  const launcherRef = useRef(null)
+  const [teaserDismissed, setTeaserDismissed] = useState(wasTeaserDismissed)
+  const [teaserReady, setTeaserReady] = useState(false)
+  const loggedIn = Boolean(session)
+
+  // the chat only exists for logged-in users, so the 3 seconds start there
+  useEffect(() => {
+    if (!loggedIn || teaserDismissed) return
+    const timer = setTimeout(() => setTeaserReady(true), TEASER_DELAY_MS)
+    return () => {
+      clearTimeout(timer)
+      setTeaserReady(false)
+    }
+  }, [loggedIn, teaserDismissed])
 
   // keep the chat scrolled: answers start at their top, everything else goes to the bottom
   useEffect(() => {
@@ -35,6 +70,27 @@ const StylistChat = ({ session }) => {
   }, [messages, loading, open])
 
   if (!session) return null
+
+  const dismissTeaser = () => {
+    setTeaserDismissed(true)
+    rememberTeaserDismissed()
+  }
+
+  const openChat = () => {
+    setOpen(true)
+    dismissTeaser()
+  }
+
+  // a clicked teaser button disappears, so the keyboard focus moves to the launcher
+  const handleTeaserClose = () => {
+    dismissTeaser()
+    launcherRef.current?.focus()
+  }
+
+  const handleTeaserOpen = () => {
+    openChat()
+    launcherRef.current?.focus()
+  }
 
   const addMessage = (message) => {
     const id = nextId.current
@@ -293,23 +349,29 @@ const StylistChat = ({ session }) => {
         </section>
       )}
 
-      {/* stylist launcher + speech bubble */}
+      {/* stylist launcher + teaser */}
       <div className="sc-launcher">
-        {!open && (
-          <button
-            type="button"
-            className="sc-speech-bubble"
-            onClick={() => setOpen(true)}
-            aria-label="Open the stylist chat"
-          >
-            Having a hard time styling? Let&apos;s chat!
-          </button>
+        {!open && teaserReady && !teaserDismissed && (
+          <div className="sc-teaser">
+            <button type="button" className="sc-teaser-text" onClick={handleTeaserOpen}>
+              Need help choosing an outfit? <span aria-hidden="true">✦</span>
+            </button>
+            <button
+              type="button"
+              className="sc-teaser-close"
+              onClick={handleTeaserClose}
+              aria-label="Close message"
+            >
+              ✕
+            </button>
+          </div>
         )}
 
         <button
+          ref={launcherRef}
           type="button"
           className={open ? "sc-fab is-open" : "sc-fab sc-fab-hanger"}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => (open ? setOpen(false) : openChat())}
           aria-label={open ? "Close the stylist chat" : "Open the stylist chat"}
         >
           {open ? (
