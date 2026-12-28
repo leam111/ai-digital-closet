@@ -492,3 +492,32 @@
 .sc-reset:hover {
   background: var(--sc-cream);
 }
+
+/* ---------- the round hanger button ---------- */
+.sc-fab-hanger {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 1px solid var(--sc-gold);
+  background: var(--sc-cream);
+  box-shadow: 0 8px 24px rgba(74, 58, 58, 0.22);
+  overflow: hidden;
+}
+
+.sc-hanger-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sc-fab:focus-visible {
+  outline: 2px solid var(--sc-ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-fab {
+    transition: none;
+  }
+}

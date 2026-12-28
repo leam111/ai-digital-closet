@@ -20,8 +20,6 @@ const StylistChat = ({ session }) => {
   const [saveState, setSaveState] = useState({})
   const nextId = useRef(1)
   const listRef = useRef(null)
-  // the launcher picture is not in git, so it can be missing: then a sparkle shows instead
-  const [launcherImageFailed, setLauncherImageFailed] = useState(false)
 
   // keep the chat scrolled: answers start at their top, everything else goes to the bottom
   useEffect(() => {
@@ -310,21 +308,14 @@ const StylistChat = ({ session }) => {
 
         <button
           type="button"
-          className={`sc-fab ${open ? "is-open" : ""}`}
+          className={open ? "sc-fab is-open" : "sc-fab sc-fab-hanger"}
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Close the stylist chat" : "Open the stylist chat"}
         >
           {open ? (
             <span className="sc-fab-close">✕</span>
-          ) : launcherImageFailed ? (
-            <span className="sc-fab-close" aria-hidden="true">✦</span>
           ) : (
-            <img
-              src="/cher-cutout.png"
-              alt="AI stylist"
-              className="sc-cher-img"
-              onError={() => setLauncherImageFailed(true)}
-            />
+            <img src="/icons/favicon.svg" alt="" className="sc-hanger-img" />
           )}
         </button>
       </div>
