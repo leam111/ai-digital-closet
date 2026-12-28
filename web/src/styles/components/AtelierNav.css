@@ -137,44 +137,56 @@
 }
 
 /* Hamburger button (hidden on desktop) */
+/* Hamburger button (hidden on desktop) */
 .atelier-burger {
   display: none;
   align-items: center;
   justify-content: center;
+  flex: none;
   width: 42px;
   height: 42px;
+  padding: 0;
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--surface-solid);
   color: var(--ink);
   cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background 150ms ease, border-color 150ms ease;
 }
 
-.atelier-burger:hover {
-  background: var(--blush);
-  border-color: rgba(217, 75, 140, 0.32);
+/* hover only on devices that really have a mouse (phones keep "stuck" hover) */
+@media (hover: hover) {
+  .atelier-burger:hover {
+    background: var(--blush);
+    border-color: rgba(217, 75, 140, 0.32);
+  }
 }
 
+/* whole numbers only: 3 lines of 2px + 2 gaps of 5px = 16px */
 .atelier-burger-lines {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 4.5px;
+  justify-content: space-between;
+  flex: none;
   width: 18px;
+  height: 16px;
 }
 
 .atelier-burger-lines span {
   display: block;
+  flex: none;
+  width: 18px;
   height: 2px;
-  width: 100%;
   border-radius: 999px;
-  background: currentColor;
+  background: var(--ink);
   transition: transform 200ms ease, opacity 150ms ease;
 }
 
 .atelier-burger.is-open .atelier-burger-lines span:nth-child(1) {
-  transform: translateY(6.5px) rotate(45deg);
+  transform: translateY(7px) rotate(45deg);
 }
 
 .atelier-burger.is-open .atelier-burger-lines span:nth-child(2) {
@@ -182,7 +194,7 @@
 }
 
 .atelier-burger.is-open .atelier-burger-lines span:nth-child(3) {
-  transform: translateY(-6.5px) rotate(-45deg);
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* Drawer & backdrop */

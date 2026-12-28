@@ -524,3 +524,54 @@
     height: 160px;
   }
 }
+
+
+/* ===== Phones and small tablets: floating "Surprise me" + smaller cards ===== */
+@media (max-width: 1040px) {
+  /* backdrop-filter would trap the fixed button inside this box, so we turn it off here */
+  .actions {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* leaves room at the bottom so the floating button never hides content */
+  .shuffle-shell {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  .surprise-btn {
+    position: fixed;
+    left: 1rem;
+    right: 5.25rem; /* space for the chat button on the right */
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    z-index: 30;
+    width: auto;
+    box-shadow: 0 10px 28px rgba(29, 23, 28, 0.22);
+  }
+}
+
+@media (max-width: 600px) {
+  .stage {
+    gap: 0.85rem;
+  }
+
+  .piece-top {
+    margin-bottom: 0.6rem;
+  }
+
+  .carousel-frame {
+    height: 150px;
+  }
+
+  .carousel-frame .carousel {
+    height: 130px;
+  }
+
+  .piece-footer {
+    margin-top: 0.7rem;
+  }
+
+  .piece-name {
+    font-size: 1.2rem;
+  }
+}

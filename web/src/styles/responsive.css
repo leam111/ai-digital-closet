@@ -180,10 +180,24 @@
 @media (max-width: 640px) {
   /* the "Log in" links were hidden here, so there was no way to the login page */
   .lp-footer .lp-link,
-  .lp-top-links .lp-link:only-child {
+  .lp-top-links .lp-link {
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
+  }
+
+  /* NEW: smaller top bar, so the name and "Log in" fit side by side */
+  .lp-top-links {
+    gap: 0.25rem;
+  }
+
+  .lp-top-links .lp-link {
+    padding: 0.45rem 0.7rem;
+  }
+
+  .lp-top .lp-brand {
+    min-width: 0;
+    font-size: 1.3rem;
   }
 
   .lp-footer {
@@ -428,5 +442,13 @@
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* NEW: very small phones: the top bar has room for "Log in" only.
+   "Create my closet" is still the big button right under the title */
+@media (max-width: 30em) {
+  .lp-top-links .lp-btn-small {
+    display: none;
   }
 }
