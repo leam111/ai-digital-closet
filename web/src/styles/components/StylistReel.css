@@ -1,0 +1,548 @@
+/* The self-typing chat on the landing page.
+   This file is loaded together with its component (after the page is on screen), so all
+   its small-screen rules are in here. Only transform and opacity are ever animated. */
+.reel {
+  --reel-thread: 372px;
+  --reel-key: 36px;
+  --reel-gap: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+/* text for screen readers only */
+.reel-description {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.reel-phone {
+  width: 100%;
+  max-width: 410px;
+  padding: 8px;
+  border-radius: 38px;
+  background: linear-gradient(160deg, #3a2333 0%, #1d171c 60%);
+  border: 1px solid rgba(214, 166, 55, 0.55);
+  box-shadow: 0 30px 72px rgba(29, 23, 28, 0.2);
+  color: var(--ink, #1d171c);
+  user-select: none;
+}
+
+.reel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1.25rem;
+  border-radius: 30px 30px 0 0;
+  background: var(--blush, #f8e8f0);
+  border-bottom: 1px solid rgba(29, 23, 28, 0.08);
+}
+
+.reel-bar-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.reel-gold {
+  color: var(--gold, #d6a637);
+  font-size: 0.95rem;
+}
+
+.reel-bar-status {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--muted, #6e626b);
+}
+
+/* ---------- the messages: a fixed height, so the page below never jumps ---------- */
+.reel-thread {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  height: var(--reel-thread);
+  padding: 0.9rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--paper, #fbf7f4);
+}
+
+/* the question in the empty chat, it fades away when the message is sent */
+.reel-hello {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.15;
+  transition: opacity 0.2s ease;
+}
+
+.reel-hello.is-gone {
+  opacity: 0;
+}
+
+/* has its place already, but it is not its turn yet */
+.reel-thread .is-waiting {
+  visibility: hidden;
+  animation: none;
+}
+
+.reel-thread .is-waiting * {
+  animation: none;
+}
+
+.reel-answer {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+}
+
+.reel-answer .reel-dots {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.reel-bubble {
+  flex-shrink: 0;
+  max-width: 86%;
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border-radius: 18px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.reel-bubble.is-stylist {
+  align-self: flex-start;
+  background: #ffffff;
+  border: 1px solid rgba(29, 23, 28, 0.1);
+  border-bottom-left-radius: 4px;
+}
+
+.reel-bubble.is-user {
+  align-self: flex-end;
+  background: var(--blush, #f8e8f0);
+  border: 1px solid rgba(217, 75, 140, 0.18);
+  border-bottom-right-radius: 4px;
+}
+
+.reel-pop {
+  animation: reel-pop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reel-dots {
+  display: flex;
+  gap: 6px;
+  padding: 0.85rem 1rem;
+}
+
+.reel-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold, #d6a637);
+  animation: reel-dot 0.9s ease-in-out infinite;
+}
+
+.reel-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.reel-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+/* ---------- the look card ---------- */
+.reel-look {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.8rem;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(214, 166, 55, 0.4);
+  animation: reel-pop 0.45s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reel-look-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.reel-look-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.reel-badge {
+  flex-shrink: 0;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(214, 166, 55, 0.18);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.reel-pieces {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.reel-slot {
+  padding: 0.35rem;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f7eef4 100%);
+  border: 1px solid rgba(29, 23, 28, 0.06);
+}
+
+.reel-slot .demo-img {
+  height: 92px;
+  filter: none;
+}
+
+.reel-reason {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+.reel-engine {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a6714;
+}
+
+.reel-spark {
+  position: absolute;
+  color: var(--gold, #d6a637);
+  font-size: 1.2rem;
+  line-height: 1;
+  opacity: 0;
+  animation: reel-spark 0.9s 0.35s ease-out both;
+}
+
+.reel-spark.is-one {
+  top: -10px;
+  left: 18%;
+}
+
+.reel-spark.is-two {
+  top: -12px;
+  right: 30%;
+  color: var(--rose, #d94b8c);
+  font-size: 0.9rem;
+  animation-delay: 0.5s;
+}
+
+.reel-spark.is-three {
+  top: 38%;
+  right: -4px;
+  animation-delay: 0.62s;
+}
+
+/* ---------- the message box ---------- */
+.reel-compose {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.7rem;
+  background: #ffffff;
+  border-top: 1px solid rgba(29, 23, 28, 0.08);
+}
+
+.reel-draft {
+  flex: 1;
+  min-width: 0;
+  display: block;
+  align-content: center;
+  /* always room for two lines, so a long message does not move the keyboard */
+  height: 3.1rem;
+  margin: 0;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(214, 166, 55, 0.6);
+  border-radius: 22px;
+  background: var(--paper, #fbf7f4);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  overflow: hidden;
+}
+
+.reel-placeholder {
+  color: var(--muted, #6e626b);
+}
+
+.reel-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 1px;
+  vertical-align: -0.18em;
+  background: var(--rose, #d94b8c);
+  animation: reel-blink 1s step-end infinite;
+}
+
+.reel-send {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink, #1d171c);
+  color: #fffdfb;
+  font-size: 0.85rem;
+}
+
+/* ---------- the keyboard ---------- */
+.reel-keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 0.6rem 0.4rem 0.9rem;
+  border-radius: 0 0 30px 30px;
+  background: #efe3e6;
+}
+
+.reel-key-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--reel-gap);
+}
+
+.reel-key {
+  position: relative;
+  /* ten keys fill one row */
+  flex: 0 1 calc((100% - 9 * var(--reel-gap)) / 10);
+  min-width: 0;
+  height: var(--reel-key);
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #fffdfb;
+  box-shadow: 0 1px 0 rgba(29, 23, 28, 0.22);
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.reel-key.is-shift,
+.reel-key.is-back,
+.reel-key.is-numbers,
+.reel-key.is-send {
+  flex-basis: 13.5%;
+  background: #e2d2d8;
+  font-size: 0.78rem;
+}
+
+.reel-key.is-space {
+  flex: 1 1 auto;
+}
+
+.reel-key.is-send {
+  background: var(--ink, #1d171c);
+  color: #fffdfb;
+}
+
+/* the light of a pressed key is a layer that only changes its opacity */
+.reel-key::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #f7c9de 0%, #f0cf7e 100%);
+  opacity: 0;
+}
+
+.reel-key > span {
+  position: relative;
+}
+
+.reel-key.is-down {
+  animation: reel-press 0.2s ease-out both;
+}
+
+.reel-key.is-down::before {
+  animation: reel-light 0.32s ease-out both;
+}
+
+/* paused: the two endless movements stop. The short ones always finish: a look that
+   stops in the middle of popping in would stay invisible */
+.reel-phone.is-paused .reel-caret,
+.reel-phone.is-paused .reel-dots span {
+  animation-play-state: paused;
+}
+
+/* ---------- pause / play ---------- */
+.reel-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 104px;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 166, 55, 0.65);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink, #1d171c);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.reel-toggle:hover {
+  background: #ffffff;
+  border-color: var(--gold, #d6a637);
+}
+
+.reel-toggle:focus-visible {
+  outline: 2px solid var(--ink, #1d171c);
+  outline-offset: 2px;
+}
+
+/* ---------- small phones: smaller keys and thinner borders ---------- */
+@media (max-width: 400px) {
+  .reel {
+    --reel-key: 31px;
+    --reel-gap: 3px;
+  }
+
+  .reel-phone {
+    padding: 5px;
+    border-radius: 32px;
+  }
+
+  .reel-bar {
+    border-radius: 27px 27px 0 0;
+  }
+
+  .reel-thread {
+    padding: 0.75rem;
+  }
+
+  .reel-keyboard {
+    gap: 5px;
+    padding: 0.5rem 0.3rem 0.75rem;
+    border-radius: 0 0 27px 27px;
+  }
+
+  .reel-key {
+    border-radius: 6px;
+    font-size: 0.82rem;
+  }
+
+  .reel-slot .demo-img {
+    height: 84px;
+  }
+}
+
+/* phones held sideways, very small phones and very large text: the message box stays,
+   the keyboard keeps only its letter rows */
+@media (max-height: 500px), (max-width: 20rem) {
+  .reel {
+    --reel-key: 27px;
+  }
+
+  .reel-key-row:last-child {
+    display: none;
+  }
+}
+
+/* ---------- movement ---------- */
+@keyframes reel-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes reel-dot {
+  0%, 60%, 100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes reel-spark {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.25) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.7) rotate(40deg) translateY(-8px);
+  }
+}
+
+@keyframes reel-blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes reel-press {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(2px) scale(0.92);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes reel-light {
+  0%, 40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

@@ -1085,3 +1085,29 @@
     width: 100%;
   }
 }
+
+/* ---------- the self-typing chat (StylistReel.css) and its "Try it yourself" button ---------- */
+/* keeps its place free while the reel loads, so nothing below it jumps */
+.lp-reel {
+  min-height: 756px;
+}
+
+@media (max-width: 400px) {
+  .lp-reel {
+    min-height: 720px;
+  }
+}
+
+@media (max-height: 500px), (max-width: 20rem) {
+  .lp-reel {
+    min-height: 672px;
+  }
+}
+
+.lp-try {
+  margin: 0.9rem 0 1.6rem;
+}
+
+.lp-loading {
+  text-align: center;
+}
