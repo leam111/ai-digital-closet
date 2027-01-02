@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react"
+import { lazy, Suspense, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import "../styles/pages/Landing.css"
 import LandingDemo from "../components/LandingDemo"
@@ -7,6 +7,7 @@ import { supabase } from "../lib/supabaseClient"
 import { DEMO_EMAIL, DEMO_PASSWORD, DEMO_MODE, demoLoginAvailable } from "../lib/demo"
 import { APP_NAME } from "../lib/brand"
 import { scrollBehavior } from "../lib/motion"
+import { useAutoHideBar } from "../lib/useAutoHideBar"
 
 // both load after the page is on screen, so they never slow down the first picture
 // if the file cannot load (no internet, or an old tab after a new deploy) the rest of the page stays
@@ -45,6 +46,9 @@ const scrollToDemo = () => {
 
 const Landing = () => {
   const navigate = useNavigate()
+  const barRef = useRef(null)
+  // the same behavior as the menu bar of the app
+  const bar = useAutoHideBar(barRef)
   const [previewOpen, setPreviewOpen] = useState(false)
   const [previewUsed, setPreviewUsed] = useState(false)
   const [demoLoading, setDemoLoading] = useState(false)
@@ -80,7 +84,7 @@ const Landing = () => {
     <div className="lp-shell">
       <div className="lp-plaid" aria-hidden="true" />
 
-      <header className="lp-top">
+      <header ref={barRef} className={`lp-top is-${bar}`}>
         <Link to="/" className="lp-brand">
           <span className="lp-brand-mark" aria-hidden="true">✦</span>
           <span>{APP_NAME}</span>

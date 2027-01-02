@@ -13,6 +13,15 @@
   overflow-x: hidden;
 }
 
+/* "hidden" turns this box into a scroll area, and then the sticky top bar scrolls away with the page.
+   "clip" cuts off the same things without that. flow-root keeps the space above the bar */
+@supports (overflow-x: clip) {
+  .lp-shell {
+    display: flow-root;
+    overflow-x: clip;
+  }
+}
+
 .lp-plaid {
   position: fixed;
   inset: 0;
@@ -36,13 +45,56 @@
   justify-content: space-between;
   border-radius: 999px;
   background: rgba(255, 253, 251, 0.72);
-  backdrop-filter: blur(20px) saturate(160%);
+  /* this order matters: with the -webkit- line last, the build drops the normal one (no blur in Chrome) */
   -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
   border: 1px solid rgba(214, 166, 55, 0.28);
   box-shadow:
     0 12px 32px rgba(29, 23, 28, 0.06),
     inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transition: box-shadow 200ms ease, border-color 200ms ease;
+  transition:
+    transform 240ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+/* hide on scroll down, come back on scroll up (lib/useAutoHideBar.js).
+   the same rules as the menu bar in AtelierNav.css, plus the space above this bar */
+.lp-top > * {
+  opacity: var(--bar-content, 1);
+  transition: opacity 200ms ease;
+}
+
+.lp-top.is-faded,
+.lp-top.is-hidden {
+  --bar-content: 0.6;
+  background-color: rgba(255, 253, 251, 0.6);
+}
+
+.lp-top.is-hidden {
+  transform: translateY(calc(-100% - 0.9rem - env(safe-area-inset-top)));
+  visibility: hidden;
+  transition: transform 240ms ease, background-color 200ms ease, visibility 0s linear 240ms;
+}
+
+.lp-top.is-faded:has(:focus-visible) {
+  --bar-content: 1;
+  background-color: rgba(255, 253, 251, 0.72);
+}
+
+@media (hover: hover) {
+  .lp-top.is-faded:hover {
+    --bar-content: 1;
+    background-color: rgba(255, 253, 251, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-top.is-hidden {
+    opacity: 0;
+    transform: none;
+  }
 }
 
 .lp-top:hover {
@@ -310,7 +362,8 @@
 /* sections */
 .lp-section {
   padding: clamp(2.8rem, 6vw, 4.4rem) 0;
-  scroll-margin-top: 5rem;
+  /* room for the top bar when the page jumps up to a section */
+  scroll-margin-top: calc(5rem + env(safe-area-inset-top));
 }
 
 .lp-section-head {
