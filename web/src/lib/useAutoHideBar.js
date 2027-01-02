@@ -34,6 +34,14 @@ export const useAutoHideBar = (barRef, { keepOpen = false, resetKey = "" } = {})
     let lastY = readY()
     let lastHeight = page.scrollHeight
 
+    // new content (loading, filters) can move the page without the visitor:
+    // remember the new position, so it does not count as scrolling
+    const observer = new ResizeObserver(() => {
+      lastY = readY()
+      lastHeight = page.scrollHeight
+    })
+    observer.observe(document.body)
+
     const update = () => {
       frame = null
       const y = readY()
@@ -45,8 +53,8 @@ export const useAutoHideBar = (barRef, { keepOpen = false, resetKey = "" } = {})
         setState("top")
         return
       }
-      // the page moved because its content changed (loading, filters) or a window is open:
-      // this is not the visitor scrolling the page, so the bar stays as it is
+      // the content changed right now (the observer runs later in the same frame), or an
+      // edit / delete window is open: the bar stays as it is
       if (heightChanged || document.querySelector(".confirm-backdrop")) {
         lastY = y
         return
@@ -99,6 +107,7 @@ export const useAutoHideBar = (barRef, { keepOpen = false, resetKey = "" } = {})
     document.addEventListener("pointerdown", onPointerDown, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
+      observer.disconnect()
       window.removeEventListener("scroll", onScroll)
       document.removeEventListener("keydown", onKeyDown)
       document.removeEventListener("focusin", onFocusIn)
