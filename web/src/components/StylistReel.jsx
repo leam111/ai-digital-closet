@@ -33,10 +33,19 @@ const SCENES = [
   },
 ]
 
-// one scene = type the prompt, press send, typing dots, then the look. About 5 to 7 seconds
+// one scene = type the prompt, press send, typing dots, the look, then a visitor saves the look.
+// About 8 to 10 seconds
 const SEND_MS = 350
 const DOTS_MS = 900
-const LOOK_MS = 2700
+// the look pops in (0.63s), then a short pause
+const LOOK_MS = 1350
+// the pointer appears and glides to the save button (0.7s), then a tiny rest
+const POINT_MS = 800
+const PRESS_MS = 260
+// the toast slides up (0.3s) and stays 1.6s
+const SAVED_MS = 1900
+// toast and pointer fade out (0.3s), then a moment to see the saved look
+const DONE_MS = 900
 
 const FIRST = { scene: 0, phase: "typing", typed: 0 }
 // one finished scene, for visitors who asked their device for less movement
@@ -47,6 +56,10 @@ const waitTime = ({ scene, phase, typed }) => {
   if (phase === "send") return SEND_MS
   if (phase === "dots") return DOTS_MS
   if (phase === "look") return LOOK_MS
+  if (phase === "point") return POINT_MS
+  if (phase === "press") return PRESS_MS
+  if (phase === "saved") return SAVED_MS
+  if (phase === "done") return DONE_MS
   if (typed === 0) return 500
   // after the last letter a tiny pause; between letters not always the same time, like a person
   return typed === SCENES[scene].prompt.length ? 250 : 32 + ((typed * 7) % 5) * 10
@@ -56,7 +69,11 @@ const nextFrame = (frame) => {
   const { scene, phase, typed } = frame
   if (phase === "send") return { ...frame, phase: "dots" }
   if (phase === "dots") return { ...frame, phase: "look" }
-  if (phase === "look") return { ...FIRST, scene: (scene + 1) % SCENES.length }
+  if (phase === "look") return { ...frame, phase: "point" }
+  if (phase === "point") return { ...frame, phase: "press" }
+  if (phase === "press") return { ...frame, phase: "saved" }
+  if (phase === "saved") return { ...frame, phase: "done" }
+  if (phase === "done") return { ...FIRST, scene: (scene + 1) % SCENES.length }
   if (typed < SCENES[scene].prompt.length) return { ...frame, typed: typed + 1 }
   return { ...frame, phase: "send" }
 }
@@ -100,6 +117,16 @@ const keysFor = ({ phase, typed }, prompt) => {
   return key === letter ? [key] : ["shift", key]
 }
 
+// the visitor's hand: an arrow, or a soft ring on touch devices (the CSS shows one of the two)
+const Pointer = ({ phase }) => (
+  <span className={`reel-pointer is-${phase}`}>
+    <svg className="reel-arrow" width="22" height="26" viewBox="0 0 22 26">
+      <path d="M2 2 19 15.5 11.2 16.6 6.8 23.5Z" />
+    </svg>
+    <span className="reel-tap" />
+  </span>
+)
+
 const StylistReel = () => {
   const [calm] = useState(prefersReducedMotion)
   const [frame, advance] = useReducer(nextFrame, calm ? FINISHED : FIRST)
@@ -140,7 +167,9 @@ const StylistReel = () => {
   }, [onScreen])
 
   const scene = SCENES[frame.scene]
-  const answered = frame.phase === "look"
+  const saved = frame.phase === "saved" || frame.phase === "done"
+  const pointing = frame.phase === "point" || frame.phase === "press" || saved
+  const answered = frame.phase === "look" || pointing
   const sent = frame.phase === "dots" || answered
   const draft = sent ? "" : scene.prompt.slice(0, frame.typed)
 
@@ -149,7 +178,7 @@ const StylistReel = () => {
       <p className="reel-description">
         Example of a chat with the AI stylist. Someone types “{SCENES[0].prompt}” and the
         stylist answers with an outfit from the closet: a top, a bottom and shoes, with a
-        short reason. Two more examples follow: “{SCENES[1].prompt}” and “{SCENES[2].prompt}”.
+        short reason. Then the look gets saved with the “Save this look” button. Two more examples follow: “{SCENES[1].prompt}” and “{SCENES[2].prompt}”.
       </p>
 
       <div
@@ -203,9 +232,16 @@ const StylistReel = () => {
             <span className="reel-engine">✦ Styled by AI</span>
             {/* only a picture of the real button: nothing is saved and nothing can be clicked */}
             <div className="reel-save-spot">
-              <span className="reel-save">
+              <span
+                className={`reel-save${frame.phase === "press" ? " is-pressed" : ""}${saved ? " is-saved" : ""}`}
+              >
+                {/* both labels are always there, so the button keeps its width */}
                 <span className="reel-save-label">Save this look ♡</span>
+                <span className="reel-save-label is-after">
+                  Saved <span className="reel-heart">♡</span>
+                </span>
               </span>
+              {pointing && <Pointer phase={frame.phase} />}
             </div>
             <span className="reel-spark is-one">✦</span>
             <span className="reel-spark is-two">✦</span>
@@ -220,6 +256,14 @@ const StylistReel = () => {
             {!sent && <span className="reel-caret" />}
           </p>
           <span className="reel-send">➤</span>
+          {saved && (
+            <div className="reel-toast-area">
+              <p className={frame.phase === "done" ? "reel-toast is-leaving" : "reel-toast"}>
+                <span className="reel-toast-icon">✓</span>
+                Look has been saved ♡
+              </p>
+            </div>
+          )}
         </div>
 
         <Keyboard pressed={keysFor(frame, scene.prompt)} press={frame.typed} />
