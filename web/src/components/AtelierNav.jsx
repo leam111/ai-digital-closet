@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { NavLink, useLocation } from "react-router-dom"
 import { APP_NAME } from "../lib/brand"
+import { useAutoHideBar } from "../lib/useAutoHideBar"
 import "../styles/components/AtelierNav.css"
 
 const NAV_ITEMS = [
@@ -15,6 +16,9 @@ const AtelierNav = ({ session, onLogout }) => {
   const { pathname } = useLocation()
   const [signingOut, setSigningOut] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const barRef = useRef(null)
+  // hides on scroll down, comes back on scroll up, and never leaves while the menu is open
+  const bar = useAutoHideBar(barRef, { keepOpen: menuOpen, resetKey: pathname })
 
   useEffect(() => {
     setMenuOpen(false)
@@ -42,7 +46,7 @@ const AtelierNav = ({ session, onLogout }) => {
   }
 
   return (
-    <header className="atelier-nav-shell">
+    <header ref={barRef} className={`atelier-nav-shell is-${bar}`}>
       <div className="atelier-nav-inner">
         <NavLink to="/closet" className="atelier-brand">
           <span className="atelier-brand-mark" aria-hidden="true">✦</span>

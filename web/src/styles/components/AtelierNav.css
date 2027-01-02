@@ -23,6 +23,41 @@
   box-shadow: 0 6px 24px rgba(29, 23, 28, 0.05);
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   box-sizing: border-box;
+  transition: transform 240ms ease, opacity 200ms ease;
+}
+
+/* ---------- hide on scroll down, come back on scroll up (lib/useAutoHideBar.js) ---------- */
+.atelier-nav-shell.is-faded {
+  opacity: 0.6;
+}
+
+/* visibility: a bar that is out of view cannot be reached with the keyboard.
+   it switches after the slide, and at once when the bar comes back */
+.atelier-nav-shell.is-hidden {
+  opacity: 0.6;
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform 240ms ease, opacity 200ms ease, visibility 0s linear 240ms;
+}
+
+/* keyboard focus inside the faded bar: full color again */
+.atelier-nav-shell.is-faded:has(:focus-visible) {
+  opacity: 1;
+}
+
+/* only with a real mouse: phones keep a "stuck" hover (there the hook reacts to the touch) */
+@media (hover: hover) {
+  .atelier-nav-shell.is-faded:hover {
+    opacity: 1;
+  }
+}
+
+/* less movement: no slide, the bar only disappears and appears */
+@media (prefers-reduced-motion: reduce) {
+  .atelier-nav-shell.is-hidden {
+    opacity: 0;
+    transform: none;
+  }
 }
 
 .atelier-nav-shell *,
