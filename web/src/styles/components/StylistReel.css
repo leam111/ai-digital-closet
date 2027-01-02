@@ -1,7 +1,15 @@
 /* The self-typing chat on the landing page.
    This file is loaded together with its component (after the page is on screen), so all
    its small-screen rules are in here. Only transform and opacity are ever animated. */
-.reel {
+/* phones: the advert phone is a little smaller */
+@media (max-width: 640px) {
+  .reel-phone {
+    max-width: 335px;
+    margin-inline: auto;
+  }
+}
+
+   .reel {
   --reel-thread: 372px;
   --reel-key: 36px;
   --reel-gap: 5px;

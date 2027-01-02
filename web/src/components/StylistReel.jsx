@@ -219,17 +219,19 @@ const StylistReel = () => {
         <Keyboard pressed={keysFor(frame, scene.prompt)} press={frame.typed} />
       </div>
 
-      <button
-        type="button"
-        className="reel-toggle"
-        onClick={() => setPlaying((on) => !on)}
-        aria-label={playing ? "Pause the stylist animation" : "Play the stylist animation"}
-      >
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-          <path d={playing ? "M2 1h3v10H2zM7 1h3v10H7z" : "M2.5 1l8 5-8 5z"} />
-        </svg>
-        {playing ? "Pause" : "Play"}
-      </button>
+      {calm && (
+        <button
+          type="button"
+          className="reel-toggle"
+          onClick={() => setPlaying((on) => !on)}
+          aria-label={playing ? "Pause the stylist animation" : "Play the stylist animation"}
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+            <path d={playing ? "M2 1h3v10H2zM7 1h3v10H7z" : "M2.5 1l8 5-8 5z"} />
+          </svg>
+          {playing ? "Pause" : "Play"}
+        </button>
+      )}
     </div>
   )
 }
