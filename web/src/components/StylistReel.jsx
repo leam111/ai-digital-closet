@@ -201,6 +201,12 @@ const StylistReel = () => {
             </div>
             <p className="reel-reason">{scene.reason}</p>
             <span className="reel-engine">✦ Styled by AI</span>
+            {/* only a picture of the real button: nothing is saved and nothing can be clicked */}
+            <div className="reel-save-spot">
+              <span className="reel-save">
+                <span className="reel-save-label">Save this look ♡</span>
+              </span>
+            </div>
             <span className="reel-spark is-one">✦</span>
             <span className="reel-spark is-two">✦</span>
             <span className="reel-spark is-three">✦</span>

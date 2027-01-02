@@ -1140,20 +1140,34 @@
 }
 
 /* ---------- the self-typing chat (StylistReel.css) and its "Try it yourself" button ---------- */
-/* keeps its place free while the reel loads, so nothing below it jumps */
+/* keeps its place free while the reel loads, so nothing below it jumps.
+   --reel-extra is the room for the save button, see --reel-save in StylistReel.css */
 .lp-reel {
-  min-height: 756px;
+  --reel-extra: 44px;
+  min-height: calc(756px + var(--reel-extra));
+}
+
+@media (hover: none), (max-width: 640px) {
+  .lp-reel {
+    --reel-extra: 52px;
+  }
+}
+
+@media (max-width: 374px) {
+  .lp-reel {
+    --reel-extra: 72px;
+  }
 }
 
 @media (max-width: 400px) {
   .lp-reel {
-    min-height: 720px;
+    min-height: calc(720px + var(--reel-extra));
   }
 }
 
 @media (max-height: 500px), (max-width: 20rem) {
   .lp-reel {
-    min-height: 672px;
+    min-height: calc(672px + var(--reel-extra));
   }
 }
 

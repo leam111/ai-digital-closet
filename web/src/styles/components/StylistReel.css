@@ -10,7 +10,9 @@
 }
 
    .reel {
-  --reel-thread: 372px;
+  /* height of the "Save this look" button. The messages area grows with it */
+  --reel-save: 36px;
+  --reel-thread: calc(380px + var(--reel-save));
   --reel-key: 36px;
   --reel-gap: 5px;
   display: flex;
@@ -280,6 +282,26 @@
   animation-delay: 0.62s;
 }
 
+/* ---------- the save button (a picture of the one in the real chat) ---------- */
+.reel-save-spot {
+  position: relative;
+  align-self: flex-start;
+  pointer-events: none;
+}
+
+.reel-save {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: var(--reel-save);
+  padding: 0 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold, #d6a637);
+  font-size: 0.82rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 /* ---------- the message box ---------- */
 .reel-compose {
   display: flex;
@@ -439,6 +461,13 @@
   outline-offset: 2px;
 }
 
+/* touch sizes: the save button gets the height of a finger */
+@media (hover: none), (max-width: 640px) {
+  .reel {
+    --reel-save: 44px;
+  }
+}
+
 /* ---------- small phones: smaller keys and thinner borders ---------- */
 @media (max-width: 400px) {
   .reel {
@@ -484,6 +513,13 @@
 
   .reel-key-row:last-child {
     display: none;
+  }
+}
+
+/* the narrowest phones: the messages need one more line */
+@media (max-width: 374px) {
+  .reel {
+    --reel-thread: calc(400px + var(--reel-save));
   }
 }
 
