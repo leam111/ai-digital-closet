@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
-import { NavLink, useLocation, useNavigate } from "react-router-dom"
-import { supabase } from "../lib/supabaseClient"
+import { NavLink, useLocation } from "react-router-dom"
 import { APP_NAME } from "../lib/brand"
 import "../styles/components/AtelierNav.css"
 
@@ -12,8 +11,7 @@ const NAV_ITEMS = [
   { to: "/settings", label: "Settings" },
 ]
 
-const AtelierNav = ({ session }) => {
-  const navigate = useNavigate()
+const AtelierNav = ({ session, onLogout }) => {
   const { pathname } = useLocation()
   const [signingOut, setSigningOut] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -37,8 +35,7 @@ const AtelierNav = ({ session }) => {
     setSigningOut(true)
     setMenuOpen(false)
     try {
-      await supabase.auth.signOut()
-      navigate("/login", { replace: true })
+      await onLogout()
     } finally {
       setSigningOut(false)
     }

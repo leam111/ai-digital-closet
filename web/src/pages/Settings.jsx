@@ -6,7 +6,7 @@ import { rules, firstPasswordProblem } from "../lib/passwordRules"
 import ConfirmModal from "../components/ConfirmModal"
 import "../styles/pages/Settings.css"
 
-const Settings = ({ session }) => {
+const Settings = ({ session, onLogout }) => {
   const [copied, setCopied] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
   const [currentPassword, setCurrentPassword] = useState("")
@@ -42,7 +42,7 @@ const Settings = ({ session }) => {
   const handleSignOut = async () => {
     setSigningOut(true)
     try {
-      await supabase.auth.signOut()
+      await onLogout()
     } finally {
       setSigningOut(false)
     }
@@ -149,7 +149,7 @@ const Settings = ({ session }) => {
         return
       }
 
-      await supabase.auth.signOut({ scope: "local" })
+      await onLogout({ scope: "local" })
     } catch {
       setDeleteError("could not reach the server, please try again")
     } finally {
