@@ -3,7 +3,8 @@
 .env
 
 # ---------- images ----------
-# photos are never committed (test photos in the root, clothing pictures in web/src/assets)
+# photos are never committed (for example the test photos in the root).
+# the small demo pictures of the landing page are .webp files (web/src/assets/landing), so git keeps them
 *.jpg
 *.jpeg
 *.png
@@ -14,6 +15,9 @@
 web/public/cher-cutout.png
 # note: cher.mp4 was committed before this rule existed, so git still tracks it
 web/src/assets/cher.mp4
+
+# ---------- screenshots of the responsive checks: only on this computer ----------
+responsive-check/
 
 # ---------- Python ----------
 venv/

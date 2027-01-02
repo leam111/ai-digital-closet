@@ -257,13 +257,13 @@ const Landing = () => {
               </div>
               <div className="lp-art-stack">
                 <div className="lp-art-piece">
-                  <PieceSvg piece={TOPS[0]} />
+                  <PieceSvg piece={TOPS[0]} eager />
                 </div>
                 <div className="lp-art-piece">
-                  <PieceSvg piece={BOTTOMS[1]} />
+                  <PieceSvg piece={BOTTOMS[1]} eager />
                 </div>
                 <div className="lp-art-piece lp-art-wide">
-                  <PieceSvg piece={SHOES[0]} />
+                  <PieceSvg piece={SHOES[0]} eager />
                 </div>
               </div>
               <div className="lp-art-caption">
