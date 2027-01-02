@@ -67,7 +67,6 @@
   .sc-reset,
   .sc-send,
   .sc-head-actions .sc-close,
-  .sc-teaser-close,
   .demo-arrow,
   .demo-lock,
   .lp-chat-chip,
@@ -114,17 +113,12 @@
 
   /* buttons that sit close together: the areas grow only up to the middle
      of the gap, so a tap never hits the button next to it */
-  .sc-teaser-close::after,
   .demo-arrow::after,
   .demo-lock::after,
   .lp-chat-chip::after,
   .swatch-btn::after {
     content: "";
     position: absolute;
-  }
-
-  .sc-teaser-close::after {
-    inset: -12px -8px 0 -4px;
   }
 
   .demo-arrow::after {

@@ -16,7 +16,8 @@
   position: fixed;
   right: 20px;
   bottom: 12px;
-  z-index: 1000;
+  /* above the page and the "Surprise me" bar (30), below the menu (40) and the windows (45) */
+  z-index: 35;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -522,14 +523,18 @@
   }
 }
 
-/* ---------- the teaser next to the launcher ---------- */
+/* ---------- the teaser above the launcher ---------- */
 .sc-teaser {
   pointer-events: auto;
+  /* outside the flow of .sc-launcher, so the round button never moves */
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
   display: flex;
   align-items: flex-start;
   box-sizing: border-box;
-  /* 110px = the launcher, the gap and the screen edges */
-  max-width: min(220px, calc(100vw - 110px));
+  /* 32px = the space to both screen edges */
+  width: min(272px, calc(100vw - 32px));
   background: var(--sc-cream);
   border: 1px solid var(--sc-gold);
   border-radius: 16px 16px 4px 16px;
@@ -540,14 +545,15 @@
 .sc-teaser-text {
   flex: 1;
   min-width: 0;
-  padding: 10px 0 10px 14px;
+  min-height: 44px;
+  padding: 12px 0 12px 16px;
   border: none;
   border-radius: 16px;
   background: transparent;
   color: var(--sc-ink);
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 12px;
-  font-weight: 500;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
   line-height: 1.4;
   text-align: left;
   overflow-wrap: break-word;
@@ -560,14 +566,14 @@
 
 .sc-teaser-close {
   flex-shrink: 0;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   border-radius: 50%;
   background: transparent;
   color: var(--sc-ink);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1;
   cursor: pointer;
 }

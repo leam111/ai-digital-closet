@@ -11,9 +11,10 @@ const IDEAS = [
   "Office day, smart but comfy",
 ]
 
-// the teaser is the small speech bubble next to the launcher button
+// the teaser is the small speech bubble above the launcher button
 const TEASER_DELAY_MS = 3000
-const TEASER_KEY = "stylist-teaser-dismissed"
+// a new name for the new message: people who closed the old one see this one once
+const TEASER_KEY = "stylist-suggestion-dismissed"
 
 // storage can fail (for example in a private window), so both helpers use try/catch
 const wasTeaserDismissed = () => {
@@ -38,6 +39,8 @@ const coversPageControl = (teaser) => {
   const controls = document.querySelectorAll("button, a, input, select, textarea, label")
   return Array.from(controls).some((control) => {
     if (control.closest(".sc-launcher")) return false
+    // the links of the closed mobile menu still have a size, but nobody can see or press them
+    if (control.closest(".atelier-mobile-drawer:not(.is-open)")) return false
     const other = control.getBoundingClientRect()
     return (
       other.width > 0 &&
@@ -48,6 +51,10 @@ const coversPageControl = (teaser) => {
     )
   })
 }
+
+// true while the visitor is writing in a field (the keyboard of a phone needs the space)
+const isTyping = () =>
+  Boolean(document.activeElement?.matches("input:not([type=checkbox]), textarea, select"))
 
 const StylistChat = ({ session }) => {
   const [open, setOpen] = useState(false)
@@ -78,14 +85,15 @@ const StylistChat = ({ session }) => {
     }
   }, [loggedIn, teaserDismissed])
 
-  // check again when the page scrolls or changes size: the teaser hides while it covers a control
+  // check again when the page scrolls or changes size, or a field gets or loses the focus:
+  // the teaser hides while it covers a control and while the visitor is typing
   useEffect(() => {
     if (!showTeaser) return
     let frame = null
     const check = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        if (teaserRef.current) setTeaserBlocked(coversPageControl(teaserRef.current))
+        if (teaserRef.current) setTeaserBlocked(isTyping() || coversPageControl(teaserRef.current))
       })
     }
     check()
@@ -93,11 +101,15 @@ const StylistChat = ({ session }) => {
     observer.observe(document.body)
     window.addEventListener("scroll", check, { passive: true })
     window.addEventListener("resize", check)
+    document.addEventListener("focusin", check)
+    document.addEventListener("focusout", check)
     return () => {
       cancelAnimationFrame(frame)
       observer.disconnect()
       window.removeEventListener("scroll", check)
       window.removeEventListener("resize", check)
+      document.removeEventListener("focusin", check)
+      document.removeEventListener("focusout", check)
     }
   }, [showTeaser])
 
@@ -404,13 +416,13 @@ const StylistChat = ({ session }) => {
         {showTeaser && (
           <div ref={teaserRef} className={teaserBlocked ? "sc-teaser is-blocked" : "sc-teaser"}>
             <button type="button" className="sc-teaser-text" onClick={handleTeaserOpen}>
-              Need help choosing an outfit? <span aria-hidden="true">✦</span>
+              Having trouble choosing? Tell me the occasion <span aria-hidden="true">✦</span>
             </button>
             <button
               type="button"
               className="sc-teaser-close"
               onClick={handleTeaserClose}
-              aria-label="Close message"
+              aria-label="Close suggestion"
             >
               ✕
             </button>
