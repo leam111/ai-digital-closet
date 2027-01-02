@@ -1,9 +1,28 @@
 # AI Digital Closet
 
-[![tests](https://github.com/leam111/project/actions/workflows/tests.yml/badge.svg)](https://github.com/leam111/project/actions/workflows/tests.yml)
+[![tests](https://github.com/leam111/ai-digital-closet/actions/workflows/tests.yml/badge.svg)](https://github.com/leam111/ai-digital-closet/actions/workflows/tests.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 A full-stack web app for your wardrobe. Upload photos of your clothes, let AI remove the background, shuffle outfits from your own pieces, save the looks you love, and ask an AI stylist what to wear.
+
+<!-- Live demo: add the Vercel link here, for example: **[Open the live demo](https://YOUR-SITE.vercel.app)** -->
+<!-- Demo video: add the link here, for example: **[Watch the 60 second demo](https://YOUR-VIDEO-LINK)** -->
+
+## Screenshots
+
+| Your closet | Shuffle and lock |
+|---|---|
+| ![Closet page with cut-out clothes](docs/screenshots/closet.webp) | ![Shuffle page with a locked piece](docs/screenshots/shuffle.webp) |
+
+| AI stylist | Saved looks |
+|---|---|
+| ![AI stylist chat with a styled look](docs/screenshots/stylist.webp) | ![Saved looks page](docs/screenshots/looks.webp) |
+
+**Background removal, before and after**
+
+| Before | After |
+|---|---|
+| ![Photo of a teal top before background removal](docs/screenshots/tealtopbefore.webp) | ![The same top after automatic background removal](docs/screenshots/tealtopafter.webp) |
 
 ## What it does
 
@@ -17,6 +36,8 @@ A full-stack web app for your wardrobe. Upload photos of your clothes, let AI re
 | **Backup stylist** | If the AI is busy or the limit is reached, a rule-based stylist (color families and categories) answers instead. |
 | **Overview page** | Closet statistics at a glance. |
 | **Accounts** | Sign up, log in, change password, delete your account and all your data. |
+| **Installable app (PWA)** | Add it to your home screen or desktop. It opens like an app, with its own icon. |
+| **Works on every screen** | Responsive from small phones to large desktops, with safe areas for notched phones and support for reduced motion. |
 | **Demo mode** | A read-only build with a shared demo account, so visitors can look around safely. |
 
 ## How it works
@@ -42,7 +63,7 @@ flowchart LR
 
 | Layer | Tools |
 |---|---|
-| Front end | React, Vite, react-router-dom, plain CSS |
+| Front end | React, Vite, react-router-dom, plain CSS, vite-plugin-pwa |
 | Back end | Python 3.12, FastAPI, Uvicorn |
 | AI | Google Gemini (`google-genai`), rembg (`silueta` model), Pillow |
 | Data and auth | Supabase: PostgreSQL, Auth, Storage |
@@ -69,6 +90,7 @@ project/
 │   │   ├── lib/                plain JS helpers (API calls, Supabase client, constants)
 │   │   └── assets/             pictures and video
 │   └── LICENSE
+├── docs/screenshots/     pictures used in this README
 ├── migrations/           SQL files for the database (run in order)
 └── .github/workflows/    CI: runs the tests on every push
 ```
@@ -152,6 +174,8 @@ VITE_API_URL=http://localhost:8000
 npm run dev
 ```
 
+The install button and the offline support only work in the built app (`npm run build`, then `npm run preview`) and need HTTPS when deployed.
+
 Optional demo build settings: `VITE_DEMO_MODE=true` hides sign-up and turns uploads off. The "Open the demo closet" button appears when `VITE_DEMO_EMAIL` and `VITE_DEMO_PASSWORD` are set, and `VITE_DEMO_USER_ID` marks the shared demo account. Everything starting with `VITE_` ends up in the public website, so never put a real secret in it.
 
 ## Tests
@@ -172,6 +196,7 @@ pytest -v
 - **Rate limits per user:** 30 uploads per hour and 10 AI requests per hour.
 - **Row Level Security** is on for the tables, and the API is the only way in.
 - **Delete account** removes the user's pieces, looks, stored images and the auth user.
+- **The offline cache never stores API or login requests.** It only keeps the app's own files.
 - `.env` files are git-ignored, and the git history was checked for leaked keys.
 
 ## Known limits
@@ -186,9 +211,8 @@ pytest -v
 
 - Shrink photos before upload
 - Learn the user's taste from saved looks
-- Try-on with a selfie
 - Run background removal in the browser
-- Mobile version of the project
+- A native mobile app (the web app is already installable as a PWA)
 
 ## License
 
