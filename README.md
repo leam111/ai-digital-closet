@@ -5,8 +5,8 @@
 
 A full-stack web app for your wardrobe. Upload photos of your clothes, let AI remove the background, shuffle outfits from your own pieces, save the looks you love, and ask an AI stylist what to wear.
 
-<!-- Live demo: add the Vercel link here, for example: **[Open the live demo](https://YOUR-SITE.vercel.app)** -->
-<!-- Demo video: add the link here, for example: **[Watch the 60 second demo](https://YOUR-VIDEO-LINK)** -->
+**[Open the live demo](https://ai-digital-closet-khaki.vercel.app/)**
+
 
 ## Screenshots
 
