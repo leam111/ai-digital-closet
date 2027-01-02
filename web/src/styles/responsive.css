@@ -66,11 +66,7 @@
   .sc-save,
   .sc-reset,
   .sc-send,
-  .sc-head-actions .sc-close,
-  .demo-arrow,
-  .demo-lock,
-  .lp-chat-chip,
-  .swatch-btn {
+  .sc-head-actions .sc-close {
     position: relative;
   }
 
@@ -110,56 +106,12 @@
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
   }
-
-  /* buttons that sit close together: the areas grow only up to the middle
-     of the gap, so a tap never hits the button next to it */
-  .demo-arrow::after,
-  .demo-lock::after,
-  .lp-chat-chip::after,
-  .swatch-btn::after {
-    content: "";
-    position: absolute;
-  }
-
-  .demo-arrow::after {
-    inset: -6px -4px -6px -8px;
-  }
-
-  .demo-lock ~ .demo-arrow::after {
-    inset: -6px -8px -6px -4px;
-  }
-
-  .demo-lock::after {
-    inset: -6px -3px;
-  }
-
-  .lp-chat-chip::after {
-    inset: -4px;
-  }
-
-  .swatch-btn::after {
-    inset: -4px;
-    border-radius: 50%;
-  }
 }
 
 /* ---------- the open menu: the chat button must not sit on top of Logout ---------- */
 @media (max-width: 56.25em) {
   body:has(.atelier-mobile-drawer.is-open) .sc-launcher {
     display: none;
-  }
-}
-
-/* ---------- filter pills that fit in one row ---------- */
-@media (min-width: 721px) and (max-width: 64em) {
-  .filter-bar .filter-pill {
-    position: relative;
-  }
-
-  .filter-bar .filter-pill::after {
-    content: "";
-    position: absolute;
-    inset: -8px 0;
   }
 }
 
@@ -196,19 +148,6 @@
 
   .lp-footer {
     align-items: center;
-  }
-
-  /* the Lock button sits under the two arrows here */
-  .demo-arrow::after {
-    inset: -12px -3px -3px -13px;
-  }
-
-  .demo-lock ~ .demo-arrow::after {
-    inset: -12px -13px -3px -3px;
-  }
-
-  .demo-lock::after {
-    inset: -3px 0 -13px;
   }
 }
 
@@ -271,7 +210,7 @@
 }
 
 /* ---------- phones held sideways: the chat uses the full height, next to its button ---------- */
-@media (max-height: 31.25em) and (max-width: 64em) {
+@media (max-height: 31.25em) and (max-width: 64em) and (orientation: landscape) {
   .sc-panel {
     top: 12px;
     right: 84px;
@@ -444,5 +383,203 @@
 @media (max-width: 30em) {
   .lp-top-links .lp-btn-small {
     display: none;
+  }
+}
+
+
+/* ================= full check of every page ================= */
+
+/* ---------- phones with a notch ----------
+   index.html has viewport-fit=cover, so the page may use the whole screen.
+   env(...) is 0 on every screen without a notch, so nothing changes there */
+body {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+.atelier-nav-shell,
+.lp-shell {
+  padding-top: env(safe-area-inset-top);
+}
+
+.lp-top {
+  top: calc(0.9rem + env(safe-area-inset-top));
+}
+
+/* margins, so the right / bottom values of StylistChat.css stay in charge */
+.sc-launcher,
+.sc-panel {
+  margin-right: env(safe-area-inset-right);
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+.sc-panel {
+  margin-left: env(safe-area-inset-left);
+}
+
+@media (max-width: 64em) {
+  /* the strips next to the notch get the color of the pages */
+  body {
+    background: #fbf7f4;
+  }
+
+  .confirm-backdrop {
+    padding: max(1.25rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
+      max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  }
+
+  .waking-banner {
+    margin-top: env(safe-area-inset-top);
+  }
+
+  .lp-footer {
+    padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* room at the end of the page, so the last buttons can scroll out from under the chat button */
+  .closet-shell,
+  .looks-shell,
+  .overview-shell,
+  .settings-shell {
+    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- real 44px controls where an invisible bigger area did not fit ---------- */
+  .filter-pill {
+    flex-shrink: 0;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .filter-select,
+  .filter-search,
+  .lp-chat-input,
+  .sc-input,
+  .custom-chip {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .lp-chat-send {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lp-chat-chip {
+    min-height: 44px;
+  }
+
+  .demo-arrow {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+
+  .demo-lock {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .demo-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* color dots: the dot keeps its size, the space around it can be pressed too */
+  .swatch-row {
+    gap: 16px;
+    padding: 8px;
+  }
+
+  .swatch-btn {
+    position: relative;
+  }
+
+  .swatch-btn::after {
+    content: "";
+    position: absolute;
+    inset: -9px; /* 28px dot + 8px on every side; counted from inside the 1px border */
+  }
+
+  /* ---------- long names and emails wrap instead of ending in "..." ---------- */
+  .profile-email,
+  .look-names,
+  .ov-piece-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .look-title,
+  .item-name {
+    display: block;
+    -webkit-line-clamp: none;
+    line-clamp: none;
+  }
+}
+
+@media (max-width: 56.25em) {
+  /* the links of a closed menu cannot be reached with the keyboard */
+  .atelier-mobile-drawer:not(.is-open) {
+    visibility: hidden;
+  }
+}
+
+/* ---------- landing demo on phones: picture on the left, buttons on the right ----------
+   three cards side by side are too narrow for three 44px buttons */
+@media (max-width: 640px) {
+  .demo {
+    padding: 0.85rem;
+  }
+
+  .demo-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo-card {
+    display: grid;
+    grid-template-columns: minmax(64px, 1fr) auto;
+    align-items: center;
+    gap: 0.3rem 0.75rem;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .demo-piece {
+    grid-row: 1 / 4;
+    max-width: none;
+  }
+
+  .demo-card-head {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .demo-piece-name {
+    font-size: 1.15rem;
+  }
+
+  .demo-controls {
+    flex-wrap: nowrap;
+  }
+
+  .demo-lock {
+    order: 0;
+    width: auto;
+    min-width: 72px;
+  }
+}
+
+@media (max-width: 360px) {
+  .demo {
+    padding: 0.7rem;
+  }
+
+  .demo-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 0.5rem;
+    padding: 0.6rem;
+  }
+
+  .demo-lock {
+    min-width: 62px;
   }
 }

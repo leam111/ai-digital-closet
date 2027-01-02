@@ -522,8 +522,8 @@
     z-index: 30;
     display: flex;
     justify-content: center;
-    padding: 0.75rem var(--chat-space) 1.125rem;
-    padding-bottom: calc(1.125rem + env(safe-area-inset-bottom));
+    padding: 0.75rem calc(var(--chat-space) + env(safe-area-inset-right))
+      calc(1.125rem + env(safe-area-inset-bottom)) calc(var(--chat-space) + env(safe-area-inset-left));
     background: rgba(251, 247, 244, 0.94);
     border-top: 1px solid rgba(214, 166, 55, 0.35);
     box-shadow: 0 -10px 28px rgba(29, 23, 28, 0.08);
@@ -550,7 +550,7 @@
 
 @media (max-width: 700px) {
   .surprise-dock {
-    padding-left: 1rem;
+    padding-left: calc(1rem + env(safe-area-inset-left));
   }
 }
 
