@@ -53,6 +53,9 @@ const Shuffle = ({ session }) => {
   const currentBottom = bottoms[bottomIndex]
   const currentShoes = skipShoes ? undefined : shoes[shoesIndex]
 
+  // there is something to shuffle only with at least one top and one bottom
+  const canSurprise = tops.length > 0 && bottoms.length > 0
+
   const shoesFrozen = shoes.length === 0 || skipShoes || shoesLocked
 
   const nextTop = () => {
@@ -387,9 +390,9 @@ const Shuffle = ({ session }) => {
 
             <section className="actions" aria-label="Outfit actions">
               <div className="actions-bar">
-                {tops.length > 0 && bottoms.length > 0 && (
+                {canSurprise && (
                   <button
-                    className="surprise-btn"
+                    className="surprise-btn surprise-inline"
                     onClick={surprise}
                     disabled={everythingFrozen}
                   >
@@ -442,6 +445,20 @@ const Shuffle = ({ session }) => {
           </>
         )}
       </div>
+
+      {/* up to 1040px wide: the same button in a bar at the bottom of the screen.
+          The CSS shows either this one or the one above, never both */}
+      {!loadingItems && !loadError && canSurprise && (
+        <div className="surprise-dock">
+          <button
+            className="surprise-btn"
+            onClick={surprise}
+            disabled={everythingFrozen}
+          >
+            ✦ Surprise me
+          </button>
+        </div>
+      )}
     </div>
   )
 }
