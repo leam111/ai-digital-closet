@@ -14,7 +14,6 @@ import { useAutoHideBar } from "../lib/useAutoHideBar"
 const Missing = () => <p className="lp-lead lp-loading">This preview could not load. Please refresh the page.</p>
 const orMissing = (load) => lazy(() => load().catch(() => ({ default: Missing })))
 const StylistReel = orMissing(() => import("../components/StylistReel"))
-const StylistPreview = orMissing(() => import("../components/StylistPreview"))
 
 const STEPS = [
   {
@@ -49,14 +48,9 @@ const Landing = () => {
   const barRef = useRef(null)
   // the same behavior as the menu bar of the app
   const bar = useAutoHideBar(barRef)
-  const [previewOpen, setPreviewOpen] = useState(false)
-  const [previewUsed, setPreviewUsed] = useState(false)
   const [demoLoading, setDemoLoading] = useState(false)
   const [demoError, setDemoError] = useState("")
-  const togglePreview = () => {
-    setPreviewOpen((open) => !open)
-    setPreviewUsed(true)
-  }
+ 
 
   // logs in with the shared demo account, then opens the closet
   const handleDemoLogin = async () => {
@@ -202,26 +196,7 @@ const Landing = () => {
             </Suspense>
           </div>
 
-          <div className="lp-actions lp-actions-center lp-try">
-            <button
-              type="button"
-              className="lp-btn lp-btn-ghost"
-              onClick={togglePreview}
-              aria-expanded={previewOpen}
-              aria-controls="stylist-preview"
-            >
-              {previewOpen ? "Close the preview" : "Try it yourself"}
-            </button>
-          </div>
-
-          {/* stays mounted after the first click, so closing it does not lose the messages */}
-          <div id="stylist-preview" hidden={!previewOpen}>
-            {previewUsed && (
-              <Suspense fallback={<p className="lp-lead lp-loading">Opening the preview...</p>}>
-                <StylistPreview />
-              </Suspense>
-            )}
-          </div>
+         
 
           {!DEMO_MODE && (
             <div className="lp-actions lp-actions-center">
