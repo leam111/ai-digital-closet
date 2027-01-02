@@ -286,7 +286,6 @@ async def getAll(user=Depends(get_current_user)):
         .order("id")
         .execute()
     )
-    print("DEBUG getAll -> user.id:", user.id, "rows:", len(result.data))
     for item in result.data:
         path = item["image_path"]
         item["url"] = (
