@@ -17,38 +17,61 @@
   z-index: 40;
   width: 100%;
   background: var(--surface);
-  backdrop-filter: blur(16px);
+  /* this order matters: with the -webkit- line last, the build drops the normal one (no blur in Chrome) */
   -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
   box-shadow: 0 6px 24px rgba(29, 23, 28, 0.05);
   font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   box-sizing: border-box;
-  transition: transform 240ms ease, opacity 200ms ease;
+  transition: transform 240ms ease, background-color 200ms ease;
 }
 
 /* ---------- hide on scroll down, come back on scroll up (lib/useAutoHideBar.js) ---------- */
-.atelier-nav-shell.is-faded {
-  opacity: 0.6;
+
+/* faded = the background and the content at 60%, and not "opacity" on the whole bar:
+   that would also fade the blur, and sharp page text would show through the links */
+.atelier-nav-inner {
+  transition: background-color 200ms ease;
+}
+
+.atelier-nav-inner > * {
+  opacity: var(--bar-content, 1);
+  transition: opacity 200ms ease;
+}
+
+.atelier-nav-shell.is-faded,
+.atelier-nav-shell.is-hidden {
+  --bar-content: 0.6;
+  background-color: rgba(251, 247, 244, 0.6);
+}
+
+.atelier-nav-shell.is-faded .atelier-nav-inner,
+.atelier-nav-shell.is-hidden .atelier-nav-inner {
+  background-color: transparent;
 }
 
 /* visibility: a bar that is out of view cannot be reached with the keyboard.
    it switches after the slide, and at once when the bar comes back */
 .atelier-nav-shell.is-hidden {
-  opacity: 0.6;
   transform: translateY(-100%);
   visibility: hidden;
-  transition: transform 240ms ease, opacity 200ms ease, visibility 0s linear 240ms;
+  transition: transform 240ms ease, background-color 200ms ease, visibility 0s linear 240ms;
 }
 
 /* keyboard focus inside the faded bar: full color again */
-.atelier-nav-shell.is-faded:has(:focus-visible) {
-  opacity: 1;
+.atelier-nav-shell.is-faded:has(:focus-visible),
+.atelier-nav-shell.is-faded:has(:focus-visible) .atelier-nav-inner {
+  --bar-content: 1;
+  background-color: var(--surface);
 }
 
 /* only with a real mouse: phones keep a "stuck" hover (there the hook reacts to the touch) */
 @media (hover: hover) {
-  .atelier-nav-shell.is-faded:hover {
-    opacity: 1;
+  .atelier-nav-shell.is-faded:hover,
+  .atelier-nav-shell.is-faded:hover .atelier-nav-inner {
+    --bar-content: 1;
+    background-color: var(--surface);
   }
 }
 
@@ -189,7 +212,7 @@
   -webkit-appearance: none;
   appearance: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background 150ms ease, border-color 150ms ease;
+  transition: background 150ms ease, border-color 150ms ease, opacity 200ms ease;
 }
 
 /* hover only on devices that really have a mouse (phones keep "stuck" hover) */
@@ -263,8 +286,11 @@
 
   .atelier-drawer-backdrop {
     display: block;
+    /* the blur of the bar traps this fixed box inside the bar, so it needs its own height */
     position: fixed;
-    inset: 0;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100dvh;
     z-index: 38;
     background: rgba(29, 23, 28, 0.28);
     backdrop-filter: blur(3px);
